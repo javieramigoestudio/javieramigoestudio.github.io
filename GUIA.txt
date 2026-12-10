@@ -1,0 +1,78 @@
+GUÍA · PUBLICAR Y EDITAR TU WEB (gratis)
+========================================
+
+QUÉ HAY EN ESTA CARPETA
+- index.html ........ la web (no hace falta tocarlo)
+- content/web.json .. TODOS los textos, proyectos, premios e imágenes de la web
+- img/ .............. las imágenes
+- .pages.yml ........ las instrucciones para el editor (Pages CMS)
+- fonts/ ............ tipografías
+
+Piensa en ello como un mueble con su ficha técnica: index.html es la estructura,
+content/web.json es la ficha que cambias cuando cambia el modelo.
+
+----------------------------------------
+PASO 1 · Crear tu cuenta de GitHub (una vez)
+----------------------------------------
+1. Entra en github.com y pulsa "Sign up". Usa tu email de trabajo.
+2. Elige un nombre de usuario corto, por ejemplo: javieramigo
+   (formará parte de la dirección de tu web).
+
+----------------------------------------
+PASO 2 · Subir esta carpeta a GitHub (una vez)
+----------------------------------------
+Lo más fácil es GitHub Desktop (gratis):
+1. Descarga GitHub Desktop en desktop.github.com, instálalo e inicia sesión
+   con tu cuenta de GitHub.
+2. Menú File > Add local repository... > Choose... y elige la carpeta
+   _WEB PORTFOLIO\javier-amigo-web > Seleccionar carpeta.
+3. Aparecerá el aviso "This directory does not appear to be a Git repository".
+   Pulsa el enlace azul "create a repository" y después "Create repository".
+4. Abajo a la izquierda, en "Summary", escribe: Primera versión
+   y pulsa "Commit to main".
+5. Arriba pulsa "Publish repository". En "Name" BORRA el nombre y escribe
+   exactamente: TU-USUARIO.github.io   (p. ej. javieramigo.github.io)
+   QUITA la marca "Keep this code private" y pulsa "Publish repository".
+
+----------------------------------------
+PASO 3 · Encender la web (una vez)
+----------------------------------------
+1. En github.com abre tu repositorio TU-USUARIO.github.io.
+2. Settings (arriba) > Pages (menú izquierdo).
+3. En "Build and deployment" > Source: "Deploy from a branch".
+4. Branch: main · carpeta: / (root) · Save.
+5. Espera 1-2 minutos y recarga. Arriba aparecerá tu dirección:
+   https://TU-USUARIO.github.io
+
+----------------------------------------
+PASO 4 · Activar el editor visual (una vez)
+----------------------------------------
+1. Entra en app.pagescms.org y pulsa "Sign in with GitHub".
+2. Te pedirá instalar su app de GitHub: elige "Only select repositories"
+   y marca TU-USUARIO.github.io.
+3. Abre ese proyecto. Verás en el menú "Mi web" y "Media".
+
+----------------------------------------
+EL DÍA A DÍA · Editar textos e imágenes
+----------------------------------------
+- Textos: Mi web > abre la sección (Portada, Estudio, Proyectos...) >
+  cambia el texto > "Save". En 1-2 minutos se ve en la web.
+- Subir imágenes: en cualquier campo "Imagen" pulsa el botón, arrastra la foto
+  y elígela. Se guarda en la carpeta img/.
+- Añadir un proyecto: Mi web > Proyectos > "Add an entry". Rellena:
+  Id (sin espacios, p. ej. lampara), nombres, textos, Cabecera (1 o 2 fotos)
+  y Galería. Guarda.
+- Cambiar el orden: arrastra los proyectos en la lista.
+- Poner un proyecto en la portada: Portada > Diapositivas > añade una
+  y escribe su Id en "Proyecto".
+- Encuadre: si en una cabecera se corta el producto, cambia "Encuadre"
+  (arriba / centro / abajo).
+
+CONSEJOS PARA LAS FOTOS
+- JPG, 2.000 - 2.500 px por el lado largo, menos de 1 MB cada una.
+- Comprímelas antes en squoosh.app (gratis) si pesan mucho.
+- Las verticales se colocan solas por parejas; las horizontales, a lo ancho.
+
+DOMINIO PROPIO (opcional, cuando quieras)
+- Compra javieramigo.com (unos 10-15 €/año) en Cloudflare o Namecheap.
+- En GitHub: Settings > Pages > Custom domain. Te dirá qué registros DNS poner.

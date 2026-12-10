@@ -1,0 +1,171 @@
+media:
+  input: img
+  output: /img
+  categories: [image, video]
+
+content:
+  - name: web
+    label: Mi web
+    type: file
+    path: content/web.json
+    fields:
+      - name: ajustes
+        label: Contacto y redes
+        type: object
+        fields:
+          - { name: email, label: Email, type: string }
+          - { name: telefono, label: Teléfono, type: string }
+          - { name: ciudad, label: Ciudad (arriba a la derecha), type: string }
+          - { name: instagram, label: Enlace de Instagram, type: string }
+          - { name: behance, label: Enlace de Behance, type: string }
+          - { name: linkedin, label: Enlace de LinkedIn, type: string }
+
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - { name: titulo_es, label: Titular (ES) · una línea por renglón, type: text }
+          - { name: titulo_en, label: Titular (EN), type: text }
+          - { name: subtitulo_es, label: Subtítulo (ES), type: text }
+          - { name: subtitulo_en, label: Subtítulo (EN), type: text }
+          - name: diapositivas
+            label: Diapositivas de portada
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {fields.proyecto}'
+            fields:
+              - { name: proyecto, label: Proyecto (escribe su id, p. ej. cirio), type: string }
+              - { name: fondo_claro, label: Foto de fondo claro (texto en negro), type: boolean }
+              - { name: sello, label: Sello de premio (opcional), type: string }
+              - name: imagenes
+                label: Imágenes (1 = pantalla completa · 2 = díptico)
+                type: object
+                list: { max: 2 }
+                fields:
+                  - { name: imagen, label: Imagen, type: image }
+                  - name: encuadre
+                    label: Encuadre
+                    type: select
+                    options:
+                      values: [arriba, medio-arriba, centro, medio-abajo, abajo]
+
+      - name: estudio
+        label: Estudio
+        type: object
+        fields:
+          - { name: frase_es, label: Frase principal (ES), type: text }
+          - { name: frase_en, label: Frase principal (EN), type: text }
+          - { name: que_hago_es, label: Qué hago (ES), type: text }
+          - { name: que_hago_en, label: Qué hago (EN), type: text }
+          - name: disciplinas
+            label: Disciplinas
+            type: object
+            list: true
+            fields:
+              - { name: es, label: Español, type: string }
+              - { name: en, label: Inglés, type: string }
+          - name: herramientas
+            label: Herramientas
+            type: object
+            list: true
+            fields:
+              - { name: es, label: Español, type: string }
+              - { name: en, label: Inglés, type: string }
+
+      - name: cita
+        label: Cita
+        type: object
+        fields:
+          - { name: texto_es, label: Cita (ES), type: text }
+          - { name: texto_en, label: Cita (EN), type: text }
+          - { name: autor, label: Autor, type: string }
+
+      - name: proyectos
+        label: Proyectos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.nombre_es}'
+        fields:
+          - { name: id, label: Id (sin espacios ni tildes, p. ej. cirio), type: string, required: true }
+          - { name: archivo, label: Es del archivo de render, type: boolean }
+          - { name: nombre_es, label: Nombre (ES), type: string }
+          - { name: nombre_en, label: Nombre (EN), type: string }
+          - { name: categoria_es, label: Categoría (ES), type: string }
+          - { name: categoria_en, label: Categoría (EN), type: string }
+          - { name: ano, label: Año, type: string }
+          - { name: estado_es, label: Estado (ES), type: string }
+          - { name: estado_en, label: Estado (EN), type: string }
+          - { name: papel_es, label: Mi papel (ES), type: string }
+          - { name: papel_en, label: Mi papel (EN), type: string }
+          - { name: material_es, label: Material (ES), type: string }
+          - { name: material_en, label: Material (EN), type: string }
+          - { name: texto_es, label: Texto (ES), type: text }
+          - { name: texto_en, label: Texto (EN), type: text }
+          - { name: miniatura, label: Miniatura del índice (opcional), type: image }
+          - name: cabecera
+            label: Cabecera (1 imagen o 2 para díptico)
+            type: object
+            list: { max: 2 }
+            fields:
+              - { name: imagen, label: Imagen, type: image }
+              - name: encuadre
+                label: Encuadre
+                type: select
+                options:
+                  values: [arriba, medio-arriba, centro, medio-abajo, abajo]
+          - name: galeria
+            label: Galería
+            type: object
+            list: true
+            fields:
+              - { name: imagen, label: Imagen, type: image }
+          - { name: video, label: Vídeo (opcional, mp4), type: file }
+          - name: premio
+            label: Premio (déjalo vacío si no tiene)
+            type: object
+            fields:
+              - { name: nombre, label: Premio (p. ej. Pentawards), type: string }
+              - { name: ano, label: Año, type: string }
+              - { name: nivel, label: Nivel (p. ej. Bronze), type: string }
+              - { name: categoria_es, label: Categoría (ES), type: string }
+              - { name: categoria_en, label: Categoría (EN), type: string }
+              - { name: texto_es, label: Texto (ES), type: text }
+              - { name: texto_en, label: Texto (EN), type: text }
+              - { name: insignia, label: Insignia oficial (PNG o SVG), type: image }
+
+      - name: metodo
+        label: Método
+        type: object
+        fields:
+          - { name: subtitulo, label: Subtítulo, type: string }
+          - name: pasos
+            label: Pasos
+            type: object
+            list: true
+            fields:
+              - { name: es, label: Español, type: string }
+              - { name: en, label: Inglés, type: string }
+          - { name: llamada_es, label: Texto final (ES), type: text }
+          - { name: llamada_en, label: Texto final (EN), type: text }
+          - { name: boton_es, label: Botón (ES), type: string }
+          - { name: boton_en, label: Botón (EN), type: string }
+
+      - name: premios
+        label: Premios y concursos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.ano} · {fields.nombre}'
+        fields:
+          - { name: ano, label: Año, type: string }
+          - { name: nombre, label: Nombre, type: string }
+          - { name: resultado_es, label: Resultado (ES), type: string }
+          - { name: resultado_en, label: Resultado (EN), type: string }
+          - { name: detalle_es, label: Detalle (ES), type: string }
+          - { name: detalle_en, label: Detalle (EN), type: string }
+          - { name: proyecto, label: Id del proyecto premiado (opcional), type: string }

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Amigo — Estudio de diseño de producto · Valencia</title>
+<meta name="description" content="Javier Amigo, estudio de diseño de producto y dirección de arte en Valencia.">
+<meta name="claude:search" content="Web portfolio del estudio de diseño de producto Javier Amigo (Valencia), en español e inglés. Portada con imágenes a pantalla completa, estudio, lista de proyectos seleccionados con imagen al pasar el ratón, páginas de proyecto con galería, archivo de retos de render, método de trabajo y pie rojo con el logotipo.">
+<style>
+/* VOZ: estudio de diseño serio y cercano; frases cortas, claras, orientadas a quien contrata.
+   IDEA: el objeto en grande y el texto como ficha técnica; la marca roja abre y cierra la visita.
+   IMAGEN: fotos y renders a sangre, sin marcos; logotipo condensado en blanco sobre rojo.
+   COLOR y TIPO: blanco #FFF, tinta #111, gris #B9BDB9, rojo marca #C8402A; Archivo (grotesca) en pesos 400/500, etiquetas en mayúsculas pequeñas.
+   LAYOUT: precarga roja, portada a pantalla completa, 01 Estudio, 02 Proyectos (lista), 03 Archivo de render, 04 Método, pie rojo; páginas de proyecto superpuestas. */
+@font-face{font-family:Caveat;src:url(fonts/Caveat.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/Archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#111;--paper:#fff;--grey:#B9BDB9;--mute:#7d817d;--red:#C8402A;--line:rgba(17,17,17,.14);--pad:clamp(18px,2.6vw,40px);--ease:cubic-bezier(.22,.7,.15,1);--sans:Archivo,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.lab{font:500 12.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.logo{display:block;fill:currentColor}
+
+/* PRECARGA */
+#pre{position:fixed;inset:0;z-index:100;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+#pre .logo{width:clamp(140px,16vw,240px);opacity:0;transform:translateY(10px);animation:in 1s .1s var(--ease) forwards}
+#pre .pc{position:absolute;left:var(--pad);bottom:var(--pad)}
+#pre .pl{position:absolute;right:var(--pad);bottom:var(--pad)}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* CABECERA */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:var(--pad);color:#fff;pointer-events:none;transition:color .4s}
+.hd:not(.dk){text-shadow:0 0 14px rgba(0,0,0,.28)}
+.hd.dk{color:var(--ink)}
+body.pjo .hd{opacity:0;pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd .logo{width:clamp(50px,4.4vw,70px)}
+.nav{display:flex;gap:clamp(16px,2.4vw,36px)}
+.nav a,.hd .r button{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .45s var(--ease)}
+.nav a:hover::after{right:0}
+.hd .r{display:flex;justify-content:flex-end;gap:22px;align-items:center}
+.menuB{display:none}
+.lang{display:inline-flex;gap:6px;align-items:center}
+.lang i{font-style:normal;opacity:.45}
+.lang button{opacity:.45;transition:opacity .3s;padding:2px 0}
+.lang button:hover{opacity:.8}
+.lang button.on{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.home{cursor:pointer}
+@media(max-width:820px){.nav,.hd .r .loc,.hd .r .lang{display:none}.menuB{display:inline}.hd{grid-template-columns:1fr auto}}
+#mnav{position:fixed;inset:0;z-index:70;background:var(--red);color:#fff;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+#mnav.open{clip-path:inset(0 0 0 0)}
+#mnav .big a{display:block;font:500 clamp(44px,13vw,80px)/1.02 var(--sans);letter-spacing:-.03em}
+#mnav .top{display:flex;justify-content:space-between}
+
+/* PORTADA */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#222;color:#fff}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .sl.on{opacity:1}
+.hero .sl{display:flex}
+.hero .sl figure{flex:1;margin:0;overflow:hidden;position:relative}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero .sl figure+figure{border-left:1px solid rgba(255,255,255,.0)}
+@media(max-width:820px){.hero .sl figure+figure{display:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.hero .tx{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font:400 clamp(40px,6.4vw,104px)/.98 var(--sans);letter-spacing:-.035em;max-width:13em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.ready .hero h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero .meta{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.hero .cur{display:flex;gap:14px;align-items:center}
+.haw{display:inline-flex;align-items:center;gap:10px;border:1px solid currentColor;border-radius:999px;padding:8px 14px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s var(--ease)}
+.haw::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#d9a273,#9c5f35)}
+.haw.on{opacity:1;transform:none}
+.hero::after{transition:opacity 1.2s}
+body.hl .hero{color:var(--ink);background:#fff}
+body.hl .haw{background:#fff}
+body.hl .hero::after{opacity:0}
+body.hl .hero .bar{background:rgba(17,17,17,.2)}body.hl .hero .bar i{background:var(--ink)}
+body.hl .hd:not(.dk){color:var(--ink);text-shadow:none}
+.hero .tx,.hd{transition:color .9s}
+.hero .bar{width:90px;height:1px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.hero .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hero .bar i.go{animation:bar 5.5s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+@media(max-width:700px){.hero .tx{grid-template-columns:1fr}.hero .meta{align-items:flex-start;text-align:left}}
+
+/* SECCIONES */
+.sec{padding:clamp(80px,11vw,170px) var(--pad) 0}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(40px,6vw,90px)}
+.shead .n{grid-column:1/3}.shead .t{grid-column:3/8}.shead .x{grid-column:8/13;text-align:right}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px}
+.state{grid-column:3/13;font:400 clamp(28px,3.9vw,62px)/1.06 var(--sans);letter-spacing:-.028em;text-wrap:balance}
+.state .w{color:var(--grey);transition:color .5s}
+.state .w.on{color:var(--ink)}
+.st2{grid-column:3/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(50px,7vw,110px)}
+.st2 p{max-width:34ch;font-size:16.5px;line-height:1.55}
+.st2 ul{list-style:none;padding:0}
+.st2 li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.st2 li:first-child{border-top:1px solid var(--line)}
+.st2 .k{display:block;margin-bottom:14px}
+@media(max-width:900px){.state,.st2{grid-column:1/13}.st2{grid-template-columns:1fr;gap:40px}.shead .t{grid-column:3/13}.shead .x{grid-column:1/13;text-align:left;margin-top:8px}}
+
+/* LISTA DE PROYECTOS */
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;align-items:baseline;width:100%;text-align:left;padding:clamp(14px,1.6vw,24px) 0;border-bottom:1px solid var(--line);transition:opacity .4s,color .4s}
+.prow .nm{grid-column:1/8;font:400 clamp(34px,5.4vw,92px)/1 var(--sans);letter-spacing:-.035em;display:flex;gap:.18em;align-items:baseline}
+.prow .br{color:var(--grey);font-weight:300;transition:color .4s,transform .5s var(--ease);display:inline-block}
+.prow:hover .br{color:var(--red)}
+.prow:hover .br.l{transform:translateX(-.08em)}.prow:hover .br.rr{transform:translateX(.08em)}
+.prow .ct{grid-column:8/11}.prow .yr{grid-column:11/13;text-align:right}
+.prow .th{display:none}
+.plist:hover .prow{opacity:.28}
+.plist .prow:hover{opacity:1}
+.alist{border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;align-items:baseline;width:100%;text-align:left;padding:clamp(16px,1.8vw,26px) 0;border-bottom:1px solid var(--line)}
+.arow .y{grid-column:1/3}.arow .t{grid-column:3/8;font:400 clamp(30px,4vw,64px)/1 var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:.35em}
+.arow .rr{grid-column:8/10}.arow .pp{grid-column:10/13;text-align:right}
+button.arow{cursor:pointer}button.arow:hover .t{color:var(--red)}
+.medal{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:linear-gradient(135deg,#d9a273,#9c5f35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+@media(max-width:820px){.arow{grid-template-columns:52px 1fr auto;row-gap:6px}.arow .y{grid-column:1}.arow .t{grid-column:2/4}.arow .rr{grid-column:2}.arow .pp{grid-column:3}}
+.quote blockquote{margin:0;padding:clamp(20px,4vw,60px) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px}
+.quote p{grid-column:3/12;font:400 clamp(34px,5vw,84px)/1.02 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.quote cite{grid-column:3/12;font-style:normal;margin-top:24px}
+@media(max-width:900px){.quote p,.quote cite{grid-column:1/13}}
+.idxon .plist{border-top:1px solid var(--line)}
+.idxon .prow{padding:0;height:56px;align-items:end;grid-template-rows:minmax(0,1fr);overflow:hidden;transition:height .7s var(--ease),opacity .4s,color .4s}
+.idxon .prow .nm{align-self:end;white-space:nowrap;font-size:clamp(44px,6.6vw,118px);line-height:1;transform-origin:0 100%;padding-bottom:.1em;transform:scale(.36);transition:transform .7s var(--ease)}
+.idxon .prow .ct,.idxon .prow .yr{align-self:end;padding-bottom:16px}
+.idxon .prow:hover,.idxon .prow:focus-visible{height:clamp(110px,9vw,160px)}
+.idxon .prow:hover .nm,.idxon .prow:focus-visible .nm{transform:scale(1)}
+.prow.arc .nm{color:#555}.prow.sep{border-top:1px solid var(--ink)}
+.allw{margin-top:12px;padding-bottom:var(--pad)}
+.allw{display:flex;justify-content:space-between;margin-top:18px}
+.allw a:hover{color:var(--red)}
+#fl{position:fixed;left:0;top:0;width:clamp(220px,21vw,340px);aspect-ratio:4/5;z-index:40;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-999px,-999px);transition:opacity .35s}
+#fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease)}
+#fl img.on{clip-path:inset(0 0 0 0)}
+@media(max-width:820px),(pointer:coarse){
+  .prow{grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center}
+  .prow .th{display:block;grid-row:1/3;width:96px;aspect-ratio:4/5;object-fit:cover}
+  .prow .nm{grid-column:2;font-size:clamp(28px,8vw,44px)}
+  .prow .ct{grid-column:2;font-size:12px}.prow .yr{display:none}
+  .plist:hover .prow{opacity:1}
+  #fl{display:none}
+}
+
+/* ARCHIVO */
+.strip{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none;cursor:grab;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}.strip.drag *{pointer-events:none}
+.sbw{padding:14px 0;margin-top:8px;cursor:pointer;touch-action:none;user-select:none}
+.sbar{position:relative;height:1px;background:var(--line)}
+.sbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);border-radius:2px;cursor:grab;transition:height .25s,top .25s}
+.sbw:hover .sbar i,.sbw.dragging .sbar i{height:5px;top:-2px}
+.sbw.dragging,.sbw.dragging .sbar i{cursor:grabbing}
+.card{flex:0 0 clamp(240px,27vw,420px);scroll-snap-align:start;text-align:left}
+.card .im{aspect-ratio:1/1;overflow:hidden;background:#f2f2f0}
+.card img,.card video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img,.card:hover video{transform:scale(1.04)}
+.card .m{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+
+/* MÉTODO */
+.steps{grid-column:3/13;font:400 clamp(26px,3.3vw,54px)/1.14 var(--sans);letter-spacing:-.025em;color:var(--grey)}
+.steps span{transition:color .35s}
+.steps span:hover{color:var(--ink)}
+.steps sup{font-size:.36em;letter-spacing:0;vertical-align:.9em;margin-left:.15em}
+.cta{grid-column:3/13;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:clamp(60px,8vw,120px)}
+.cta p{max-width:36ch;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--ink);border-radius:999px;padding:16px 26px;font:500 15px var(--sans);transition:background .35s,color .35s,border-color .35s}
+.pill:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);transition:background .35s}
+.pill:hover i{background:#fff}
+@media(max-width:900px){.steps,.cta{grid-column:1/13}}
+
+/* PIE */
+.ft{background:var(--red);color:#fff;margin-top:clamp(90px,12vw,190px);padding:var(--pad);padding-top:clamp(50px,7vw,100px)}
+.ft .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ft .cols div{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-content:start}
+.ft .cols b{font-weight:500;opacity:.6}
+.ft .cols span a+a::before{content:', '}
+.ft a:hover{text-decoration:underline;text-underline-offset:3px}
+.ft .big{margin:clamp(50px,7vw,110px) 0 clamp(18px,2vw,30px)}
+.ft .big .logo{width:100%;height:auto}
+.ft .bt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
+@media(max-width:820px){.ft .cols{grid-template-columns:1fr 1fr;row-gap:30px}}
+@media(max-width:560px){.ft .cols{grid-template-columns:1fr}}
+.ft a{overflow-wrap:anywhere}
+@media(pointer:coarse){.steps{color:var(--ink)}}
+
+/* PÁGINA DE PROYECTO */
+#pj{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateY(100%);transition:transform .9s var(--ease);visibility:hidden}
+#pj.open{transform:none;visibility:visible}
+#pj:focus{outline:none}
+#pj .ph{position:relative;height:88vh;height:88svh;min-height:480px;overflow:hidden;color:#fff;background:#222}
+#pj .ph{display:flex}
+#pj .ph figure{flex:1;margin:0;overflow:hidden}
+#pj .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){#pj .ph figure+figure{display:none}}
+#pj .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+#pj .ph h2{position:absolute;left:var(--pad);bottom:var(--pad);z-index:2;font:400 clamp(56px,10vw,170px)/.9 var(--sans);letter-spacing:-.045em}
+#pj .ph .c{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 6px);z-index:2}
+.pjtop{position:fixed;top:0;left:0;right:0;z-index:85;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:#fff;pointer-events:none;opacity:0;transition:opacity .4s,color .4s}
+.pjtop.dk{color:var(--ink)}
+.pjtop.on{opacity:1}
+.pjtop>*{pointer-events:auto}
+.pjtop .logo{width:clamp(50px,4.4vw,70px)}
+#pj .info{padding:clamp(50px,7vw,110px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px}
+#pj dl{grid-column:1/6;display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-self:start}
+#pj dt,#pj dd{padding:10px 0;border-bottom:1px solid var(--line)}
+#pj dt{color:var(--mute)}
+#pj dl>:nth-child(-n+2){border-top:1px solid var(--ink)}
+#pj .desc{grid-column:7/13;font:400 clamp(22px,2.2vw,34px)/1.22 var(--sans);letter-spacing:-.018em;text-wrap:pretty}
+#pj .desc .pill{margin-top:34px;font-size:15px;letter-spacing:0}
+#pj .awb{max-width:1180px;margin:0 auto clamp(70px,9vw,140px);padding:clamp(28px,3vw,44px) clamp(24px,8vw,140px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+#pj .awb .badge{width:clamp(110px,12vw,170px);aspect-ratio:1/1;display:grid;place-items:center}
+#pj .awb .badge img{width:100%;height:100%;object-fit:contain}
+#pj .awb .seal{display:none}
+#pj .awb .badge.nob{border:1px solid var(--ink);border-radius:50%;text-align:center;line-height:1.5}
+#pj .awb .badge.nob .seal{display:block}
+#pj .awb .seal i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#d9a273,#9c5f35)}
+#pj .awt{border-top:1px solid var(--ink);padding-top:14px}
+#pj .awt .h{font:400 clamp(28px,3.2vw,52px)/1.05 var(--sans);letter-spacing:-.03em;margin:10px 0 8px}
+#pj .awt .d{max-width:52ch;margin-top:14px;color:#444}
+@media(max-width:700px){#pj .awb{grid-template-columns:1fr}}
+#pj .gal{max-width:1520px;margin:0 auto;padding:0 clamp(20px,4.5vw,80px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);row-gap:clamp(56px,8vw,140px);align-items:start}
+#pj .gal figure{margin:0;position:relative}
+#pj .gal .fi{overflow:hidden;clip-path:inset(14% 6% 14% 6%);transition:clip-path 1.4s var(--ease)}
+#pj .gal .fi img,#pj .gal .fi video{width:100%;height:auto;display:block;transform:translateY(var(--py,0px)) scale(var(--sc,1.14));transition:transform 1.6s var(--ease)}
+#pj .gal figure.in .fi{clip-path:inset(0 0 0 0)}
+#pj .gal figure.in .fi img,#pj .gal figure.in .fi video{--sc:1.06}
+#pj .gal figure.in:hover .fi img{--sc:1.1}
+#pj .gal figure.w{grid-column:1/3}
+#pj .gal figure.n{grid-column:1/3;width:82%;justify-self:center}
+#pj .gal figure.n:nth-of-type(4n){justify-self:end}
+#pj .gal figure.pb{margin-top:clamp(40px,12vw,220px)}
+.note{position:absolute;width:0;height:0;z-index:2;pointer-events:none;font:600 clamp(20px,1.9vw,30px)/1 Caveat,'Segoe Print','Bradley Hand',cursive;color:var(--red)}
+.note svg{position:absolute;left:-150px;top:-110px;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.6))}
+.note .d{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.2s .5s ease}
+.note .d2{transition-delay:1.3s}.note .d3{transition-delay:1.8s}
+.note span{position:absolute;top:-98px;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 10px rgba(255,255,255,.85);transform:rotate(-4deg);opacity:0;transition:opacity .6s 1.9s}
+.note.r span{left:104px}.note.l span{right:104px;transform:rotate(3deg)}
+figure.in .note .d{stroke-dashoffset:0}figure.in .note span{opacity:1}
+@media(max-width:820px){.note{font-size:20px}.note svg{transform:scale(.7)}.note.r span{left:72px;top:-72px}.note.l span{right:72px;top:-72px}#pj .gal figure.pb{margin-top:0}}
+#pj .gal img,#pj .gal video{width:100%;height:auto}
+#pj .pbar{margin:clamp(80px,10vw,160px) var(--pad) 0;border-top:1px solid var(--ink)}
+#pj .pnav{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0 clamp(30px,4vw,60px)}
+#pj .go{display:block}#pj .go.r{text-align:right}
+#pj .go .nm{display:block;font:400 clamp(36px,5.6vw,96px)/1 var(--sans);letter-spacing:-.04em;margin-top:10px;transition:color .35s}
+#pj .go:hover .nm{color:var(--red)}
+#pj .pbt{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+#pj .ptrack{display:flex;gap:clamp(10px,1.2vw,18px);overflow-x:auto;padding:16px 0 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+#pj .pt{flex:0 0 clamp(120px,11vw,170px);scroll-snap-align:start;opacity:.55;transition:opacity .3s}
+#pj .pt:hover,#pj .pt.cur{opacity:1}
+#pj .pt .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#f2f2f0;outline:1px solid transparent;outline-offset:3px;transition:outline-color .3s}
+#pj .pt.cur .im{outline-color:var(--red)}
+#pj .pt img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+#pj .pt:hover img{transform:scale(1.05)}
+#pj .pt .lab{display:block;margin-top:9px}#pj .pt b{font-weight:500;color:var(--red);margin-right:4px}
+#pj .swap{display:inline-block;margin-top:10px;border-bottom:1px solid var(--line);padding-bottom:2px}
+#pj .swap:hover{color:var(--red);border-color:var(--red)}
+#pj .next{display:block;margin:clamp(70px,9vw,140px) var(--pad) 0;padding:18px 0 var(--pad);border-top:1px solid var(--ink)}
+#pj .next .nm{display:block;font:400 clamp(48px,8vw,140px)/1 var(--sans);letter-spacing:-.04em;margin-top:12px;transition:color .35s}
+#pj .next:hover .nm{color:var(--red)}
+@media(max-width:820px){#pj dl,#pj .desc{grid-column:1/13}#pj .desc{margin-top:40px}#pj .gal{grid-template-columns:1fr;row-gap:40px}#pj .gal figure.w,#pj .gal figure.n{grid-column:auto;width:100%!important}}
+
+.grain{position:fixed;inset:-60%;z-index:200;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .47  0 0 0 0 .42  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-3%,2%)}33%{transform:translate(2%,-4%)}50%{transform:translate(-4%,-1%)}67%{transform:translate(3%,3%)}83%{transform:translate(-1%,4%)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;z-index:199;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 60%,rgba(40,25,10,.10) 100%)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}#pj .gal .fi{clip-path:none}.note .d{stroke-dashoffset:0}.note span{opacity:1}.grain{inset:0}.rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}#pre .logo{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+<div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 2199 1595"><path fill-rule="evenodd" d="M96.5,1593.9C72.9,1590.9 49.1,1579.1 31.8,1561.7C18.1,1547.9 8.8,1531.5 3.2,1511.2L0.5,1501.5L0.2,915.8L-0.0,330.0L55.0,330.0L110.0,330.0L110.2,896.8L110.5,1463.5L112.6,1468.1C115.2,1473.6 120.3,1478.9 125.6,1481.6C129.2,1483.3 132.2,1483.5 163.3,1483.8C184.4,1484.0 198.4,1483.7 200.9,1483.0C207.1,1481.4 213.5,1475.8 216.7,1469.3L219.5,1463.5L219.8,732.2L220.0,1.0L275.0,1.0L330.0,1.0L330.0,747.4C330.0,1414.6 329.8,1494.7 328.5,1502.6C327.6,1507.5 325.4,1515.8 323.6,1521.2C310.4,1560.0 274.3,1588.8 232.5,1593.9C221.7,1595.2 107.1,1595.2 96.5,1593.9ZM440.2,1255.8L440.5,916.5L442.9,908.0C448.8,887.0 456.9,873.0 472.0,857.9C486.0,843.9 497.7,836.4 515.1,830.6C531.6,825.1 534.9,824.9 608.7,825.2L676.5,825.6L686.1,828.2C704.5,833.2 718.1,840.3 732.2,852.3C751.9,869.1 765.9,896.2 769.0,923.6C769.8,930.7 770.0,1026.3 769.8,1264.0L769.5,1594.5L714.5,1594.5L659.5,1594.5L659.2,1429.8L659.0,1265.0L604.5,1265.0L550.0,1265.0L549.8,1429.8L549.5,1594.5L494.7,1594.8L440.0,1595.0L440.2,1255.8ZM824.5,1593.8C824.2,1593.1 824.1,1441.1 824.2,1256.0L824.5,919.5L827.1,909.9C830.7,897.0 834.4,888.0 839.7,878.9C852.5,857.2 874.1,839.5 897.8,831.4C917.3,824.7 912.5,824.9 1048.6,825.2L1171.5,825.5L1181.3,828.2C1201.4,833.8 1219.2,844.2 1233.2,858.8C1245.6,871.7 1253.2,884.2 1258.6,900.3C1264.3,917.3 1263.9,895.7 1264.0,1259.2L1264.0,1595.0L1209.0,1595.0L1154.0,1595.0L1153.8,1274.8L1153.5,954.5L1150.8,949.9C1147.6,944.5 1142.1,939.4 1137.1,937.2C1131.6,934.8 1120.5,935.1 1115.4,937.8C1108.8,941.2 1105.3,944.7 1102.3,950.8L1099.5,956.5L1099.2,1275.8L1099.0,1595.0L1044.2,1594.8L989.5,1594.5L989.0,1274.5L988.5,954.5L986.3,950.5C982.9,944.1 976.0,938.4 969.4,936.4C956.6,932.7 943.9,938.4 936.9,951.0C935.7,953.1 935.4,1002.4 935.0,1274.0L934.5,1594.5L879.7,1594.8C836.3,1595.0 824.8,1594.8 824.5,1593.8ZM1319.2,1219.8C1319.5,856.1 1319.6,844.4 1321.4,841.0C1324.0,836.1 1329.8,830.2 1334.5,827.7C1338.4,825.6 1339.5,825.5 1374.0,825.5C1408.7,825.5 1409.6,825.5 1413.6,827.7C1418.9,830.5 1423.5,835.1 1426.3,840.4L1428.5,844.5L1428.8,1219.8L1429.0,1595.0L1374.0,1595.0L1319.0,1595.0L1319.2,1219.8ZM1581.0,1593.9C1533.2,1587.8 1495.5,1553.0 1486.1,1506.3C1484.0,1496.2 1484.0,1495.0 1484.0,1209.8C1484.1,899.9 1483.8,917.2 1489.4,900.3C1494.8,884.2 1502.4,871.7 1514.8,858.8C1528.8,844.2 1546.6,833.8 1566.7,828.2L1576.5,825.5L1695.2,825.2L1814.0,824.9L1814.0,879.9L1814.0,935.0L1714.2,935.2L1614.5,935.5L1609.8,937.8C1607.2,939.1 1603.3,942.2 1601.1,944.6C1593.4,953.4 1594.0,929.3 1594.0,1209.4C1594.0,1377.2 1594.3,1461.7 1595.0,1464.2C1596.7,1470.1 1602.1,1477.2 1607.4,1480.5L1612.3,1483.5L1647.1,1483.8C1680.9,1484.1 1682.1,1484.0 1687.0,1481.9C1689.7,1480.7 1693.7,1477.8 1695.9,1475.5C1703.5,1467.3 1703.0,1474.0 1703.0,1374.6L1703.0,1285.5L1700.6,1280.4C1699.3,1277.7 1696.4,1273.8 1694.0,1271.7C1687.3,1266.0 1683.0,1265.0 1664.8,1265.0L1649.0,1265.0L1649.0,1210.0L1649.0,1155.0L1682.4,1155.0C1708.0,1155.0 1717.6,1155.4 1723.7,1156.5C1771.3,1165.5 1807.5,1204.4 1813.1,1252.4C1813.8,1258.4 1814.0,1301.6 1813.7,1381.0C1813.4,1487.7 1813.2,1501.2 1811.7,1507.0C1805.9,1530.1 1797.5,1545.4 1782.1,1561.3C1764.2,1579.7 1741.9,1590.8 1716.5,1593.9C1705.9,1595.2 1591.1,1595.2 1581.0,1593.9ZM1965.8,1594.0C1949.9,1592.1 1931.4,1585.4 1917.8,1576.4C1908.4,1570.2 1892.7,1554.6 1886.5,1545.1C1876.8,1530.4 1870.9,1513.0 1869.0,1494.1C1868.2,1486.7 1868.0,1397.9 1868.2,1202.0L1868.6,920.5L1870.7,912.0C1876.4,889.3 1886.1,871.9 1901.6,856.5C1918.2,840.1 1939.8,829.4 1963.6,826.0C1969.1,825.2 1991.8,825.0 2038.5,825.2C2103.8,825.6 2105.7,825.7 2113.8,827.8C2151.6,837.8 2180.7,864.3 2192.6,899.6C2198.9,918.4 2198.4,894.2 2198.7,1201.5C2199.0,1389.5 2198.7,1485.3 2198.0,1493.1C2195.6,1520.2 2184.9,1543.3 2166.1,1562.1C2148.1,1580.2 2125.4,1591.1 2100.0,1594.0C2090.1,1595.1 1975.7,1595.1 1965.8,1594.0ZM2072.5,1481.6C2077.7,1479.2 2082.6,1474.4 2085.7,1468.7C2087.4,1465.7 2087.5,1452.2 2087.8,1211.1L2088.0,956.7L2085.7,951.6C2082.8,945.3 2077.9,940.3 2072.0,937.6C2067.8,935.6 2065.5,935.5 2035.7,935.2C2009.6,934.9 2002.9,935.2 1998.7,936.4C1990.9,938.7 1985.6,943.1 1982.1,950.2L1979.0,956.3L1979.0,1209.9L1979.0,1463.5L1981.4,1468.5C1984.3,1474.5 1989.0,1479.2 1995.0,1481.9C1999.2,1483.8 2001.5,1484.0 2033.5,1484.0C2067.0,1484.0 2067.6,1483.9 2072.5,1481.6ZM659.0,1055.5C659.0,946.5 659.3,953.0 653.1,945.1C651.5,943.1 647.8,940.1 644.8,938.4L639.5,935.5L607.2,935.2C580.4,934.9 574.0,935.1 569.6,936.4C563.3,938.2 555.9,944.4 552.7,950.4L550.5,954.5L550.2,1054.8L550.0,1155.0L604.5,1155.0L659.0,1155.0L659.0,1055.5ZM440.2,430.8L440.5,91.5L443.3,82.1C449.0,62.5 458.3,46.8 472.0,33.0C485.8,19.2 501.7,10.0 521.1,4.3L530.5,1.6L600.0,1.2C674.1,0.8 677.5,1.0 692.5,5.7C733.6,18.7 763.3,54.5 769.0,98.0C769.6,102.7 769.9,229.1 770.0,437.8L770.0,770.0L714.5,770.0L659.0,770.0L659.0,605.5L659.0,441.0L604.5,441.0L550.0,441.0L550.0,605.5L550.0,770.0L495.0,770.0L440.0,770.0L440.2,430.8ZM1032.6,767.9C1005.0,761.1 981.4,740.0 972.4,714.1C968.6,703.2 830.7,36.9 830.6,29.0C830.4,17.3 838.1,6.2 848.8,2.6C855.5,0.3 914.5,0.3 921.2,2.6C927.2,4.6 933.5,10.1 936.4,15.9C938.2,19.4 951.4,85.0 993.5,299.5C1023.5,452.9 1048.6,579.0 1049.2,579.7C1050.9,581.8 1056.8,581.3 1058.0,579.1C1058.5,578.0 1079.5,452.3 1104.5,299.8C1129.6,147.3 1150.8,20.6 1151.7,18.2C1153.7,13.0 1160.0,6.2 1165.5,3.5C1169.2,1.6 1172.0,1.5 1203.2,1.2C1236.0,0.9 1237.1,1.0 1242.0,3.1C1251.5,7.2 1259.0,18.4 1259.0,28.5C1259.0,34.5 1136.4,703.2 1133.8,711.0C1124.3,740.3 1100.1,762.2 1070.0,768.5C1059.9,770.6 1042.5,770.3 1032.6,767.9ZM1319.0,396.7C1319.0,56.2 1319.1,22.9 1320.6,18.6C1322.9,12.0 1330.1,4.8 1336.7,2.6C1341.2,1.1 1346.0,0.9 1376.2,1.2L1410.5,1.5L1415.2,4.2C1421.0,7.7 1425.5,13.0 1427.5,18.9C1428.8,22.9 1429.0,64.4 1429.0,396.7L1429.0,770.0L1374.0,770.0L1319.0,770.0L1319.0,396.7ZM1571.4,767.9C1528.1,758.8 1495.1,725.5 1485.9,681.5C1484.1,672.8 1484.0,662.8 1484.0,385.9C1484.0,70.1 1483.5,93.0 1490.1,74.2C1502.0,40.3 1529.4,14.7 1565.1,4.3L1574.5,1.5L1694.2,1.2L1814.0,0.9L1814.0,56.0L1814.0,111.0L1713.8,111.2L1613.5,111.5L1608.0,114.6C1602.1,118.0 1596.8,124.6 1595.0,130.8C1594.4,133.2 1594.0,168.7 1594.0,232.2L1594.0,330.0L1648.8,330.2L1703.5,330.5L1703.5,385.5L1703.5,440.5L1648.7,440.8L1594.0,441.0L1594.2,540.8L1594.5,640.5L1596.7,644.6C1599.5,649.9 1604.1,654.5 1609.4,657.3L1613.5,659.5L1713.8,659.8L1814.0,660.0L1814.0,715.0L1814.0,770.0L1697.2,769.9C1586.1,769.9 1580.1,769.8 1571.4,767.9ZM1868.0,385.5L1868.0,1.0L1987.8,1.2L2107.5,1.5L2115.5,3.8C2158.4,16.3 2187.0,46.7 2196.7,90.0C2198.2,96.7 2198.4,109.7 2198.7,212.5C2199.0,287.8 2198.7,331.5 2198.1,339.1C2195.6,366.2 2184.9,389.3 2166.1,408.1C2153.2,421.1 2134.4,432.4 2119.5,436.1L2115.3,437.2L2156.6,602.3C2179.3,693.2 2198.0,768.1 2198.0,768.8C2198.0,769.7 2186.4,770.0 2143.1,770.0L2088.2,770.0L2048.1,609.2C2026.0,520.8 2007.5,446.8 2006.9,444.8L2005.9,441.0L1992.5,441.0L1979.0,441.0L1979.0,605.5L1979.0,770.0L1923.5,770.0L1868.0,770.0L1868.0,385.5ZM659.0,230.7L659.0,131.4L656.4,126.2C655.0,123.3 652.0,119.5 649.8,117.6C642.5,111.3 640.3,111.0 605.1,111.0C586.7,111.0 572.0,111.4 569.8,112.0C562.8,114.0 556.8,119.0 553.3,125.8L550.0,132.2L550.0,231.1L550.0,330.0L604.5,330.0L659.0,330.0L659.0,230.7ZM2074.5,326.5C2080.2,323.0 2085.5,316.5 2087.0,311.2C2087.6,308.8 2088.0,277.3 2088.0,220.4C2088.0,122.5 2088.4,127.3 2080.6,119.5C2072.3,111.3 2074.2,111.5 2023.8,111.2L1979.0,110.9L1979.0,220.5L1979.0,330.1L2024.3,329.8L2069.7,329.5L2074.5,326.5Z"/></symbol></defs></svg>
+
+<div id="pre" aria-hidden="true">
+  <svg class="logo" viewBox="0 0 2199 1595"><use href="#lg"/></svg>
+  <span class="lab pc"><span data-es="Cargando" data-en="Loading">Cargando</span> <span id="pcn">0</span>%</span>
+  <span class="lab pl">Valencia, ES</span>
+</div>
+
+<header class="hd">
+  <a href="#top" class="home" aria-label="Javier Amigo · inicio"><svg class="logo" viewBox="0 0 2199 1595"><use href="#lg"/></svg></a>
+  <nav class="nav lab" aria-label="Principal">
+    <a href="#proyectos" data-es="Proyectos" data-en="Work">Proyectos</a>
+    <a href="#estudio" data-es="Estudio" data-en="Studio">Estudio</a>
+    <a href="#metodo" data-es="Método" data-en="Process">Método</a>
+    <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+  </nav>
+  <div class="r lab"><span class="loc cityT">Valencia, ES</span><span class="lang"><button type="button" data-l="es" aria-label="Español">ES</button><i>/</i><button type="button" data-l="en" aria-label="English">EN</button></span><button class="menuB" type="button" data-es="Menú" data-en="Menu">Menú</button></div>
+</header>
+
+<div id="mnav" aria-hidden="true">
+  <div class="top lab"><svg class="logo" style="width:80px" viewBox="0 0 2199 1595"><use href="#lg"/></svg><button type="button" id="mclose" data-es="Cerrar" data-en="Close">Cerrar</button></div>
+  <div class="big">
+    <a href="#proyectos" data-es="Proyectos" data-en="Work">Proyectos</a>
+    <a href="#estudio" data-es="Estudio" data-en="Studio">Estudio</a>
+    <a href="#metodo" data-es="Método" data-en="Process">Método</a>
+    <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+  </div>
+  <div class="lab" style="display:flex;justify-content:space-between"><span>Valencia, ES</span><span class="lang"><button type="button" data-l="es" aria-label="Español">ES</button><i>/</i><button type="button" data-l="en" aria-label="English">EN</button></span></div>
+</div>
+
+<main>
+<section class="hero" id="top" aria-label="Portada">
+  <div id="slides"></div>
+  <div class="tx">
+    <h1><span class="ln"><span data-es="Objetos útiles," data-en="Useful objects,">Objetos útiles,</span></span><span class="ln"><span data-es="hechos con oficio." data-en="made with craft.">hechos con oficio.</span></span></h1>
+    <div class="meta lab">
+      <span id="hsub" data-es="Diseño de producto<br>Dirección de arte" data-en="Product design<br>Art direction">Diseño de producto<br>Dirección de arte</span>
+      <span class="haw lab" id="haw"></span>
+      <button class="cur" id="cur" type="button"><span id="curN"></span><span class="bar"><i id="barI"></i></span><span id="curI"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="estudio">
+  <div class="shead lab rv"><span class="n">01</span><span class="t" data-es="Estudio" data-en="Studio">Estudio</span><span class="x mute">Valencia · 2020 — 26'</span></div>
+  <div class="g12">
+    <p class="state" id="state"></p>
+    <div class="st2">
+      <div class="rv"><span class="lab k mute" data-es="Qué hago" data-en="What I do">Qué hago</span><p id="qhago" data-es="Cuatro años en la oficina técnica de una firma de mobiliario premium: pedidos especiales, planos de fabricación y programación CNC. Esa experiencia de taller es la base de mi método: diseñar pensando ya en cómo se fabrica, se monta y se fotografía. Hoy desarrollo producto propio y colaboro con marcas y estudios." data-en="Four years in the technical office of a premium furniture company: special orders, manufacturing drawings and CNC programming. That workshop experience is the basis of my method: designing with manufacturing, assembly and photography already in mind. Today I develop my own products and work with brands and studios.">Cuatro años en la oficina técnica de una firma de mobiliario premium: pedidos especiales, planos de fabricación y programación CNC. Esa experiencia de taller es la base de mi método: diseñar pensando ya en cómo se fabrica, se monta y se fotografía. Hoy desarrollo producto propio y colaboro con marcas y estudios.</p></div>
+      <div class="rv" style="--d:100ms"><span class="lab k mute" data-es="Disciplinas" data-en="Disciplines">Disciplinas</span><ul id="disc"></ul></div>
+      <div class="rv" style="--d:200ms"><span class="lab k mute" data-es="Herramientas" data-en="Tools">Herramientas</span><ul id="tools"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proyectos">
+  <div class="pwrap" id="pwrap"><div>
+  <div class="shead lab rv"><span class="n">02</span><span class="t" data-es="Índice de proyectos" data-en="Project index">Índice de proyectos</span><span class="x mute"><span id="ptot">12</span> <span data-es="proyectos" data-en="projects">proyectos</span> · 2021 — 26'</span></div>
+  <div class="plist" id="plist"></div>
+  <div class="allw lab"><span class="mute" data-es="Haz clic para ver el proyecto" data-en="Click to open a project">Haz clic para ver el proyecto</span><a href="#archivo"><span data-es="Archivo de render" data-en="Render archive">Archivo de render</span> (<span id="arcN"></span>)</a></div>
+  </div></div>
+</section>
+<div id="fl" aria-hidden="true"></div>
+
+<section class="sec quote" aria-label="Cita"><blockquote class="rv"><p id="cita" data-es="«Los detalles no son los detalles. Hacen el diseño.»" data-en="“The details are not the details. They make the design.”">«Los detalles no son los detalles. Hacen el diseño.»</p><cite class="lab mute" id="citaA">Charles Eames</cite></blockquote></section>
+<section class="sec" id="archivo">
+  <div class="shead lab rv"><span class="n">03</span><span class="t" data-es="Archivo · Retos de render" data-en="Archive · Render challenges">Archivo · Retos de render</span><span class="x mute" data-es="Desliza →" data-en="Swipe →">Desliza →</span></div>
+  <div class="strip" id="strip"></div>
+  <div class="sbw" id="sbw" role="scrollbar" aria-controls="strip" aria-label="Desplazar archivo" tabindex="0"><div class="sbar"><i id="sbarI"></i></div></div>
+</section>
+
+<section class="sec" id="metodo">
+  <div class="shead lab rv"><span class="n">04</span><span class="t" data-es="Método" data-en="Process">Método</span><span class="x mute" id="msub" data-es="Da cosa nasce cosa — Munari" data-en="Da cosa nasce cosa — Munari">Da cosa nasce cosa — Munari</span></div>
+  <div class="g12">
+    <p class="steps rv" id="steps"></p>
+    <div class="cta rv" id="contacto">
+      <p id="mtxt" data-es="Bruno Munari lo resumió en un título: de una cosa nace otra. Si tienes un producto, una colección o una marca que necesita forma e imagen, empecemos por la primera." data-en="Bruno Munari summed it up in a title: from one thing comes another. If you have a product, a collection or a brand that needs form and image, let’s start with the first one.">Bruno Munari lo resumió en un título: de una cosa nace otra. Si tienes un producto, una colección o una marca que necesita forma e imagen, empecemos por la primera.</p>
+      <a class="pill" href="mailto:javieramigo.design@gmail.com?subject=Proyecto"><i></i><span id="mbtn" data-es="Hablemos de tu proyecto" data-en="Let's talk about your project">Hablemos de tu proyecto</span></a>
+    </div>
+  </div>
+</section>
+<section class="sec" id="premios">
+  <div class="shead lab rv"><span class="n">05</span><span class="t" data-es="Premios y concursos" data-en="Awards & competitions">Premios y concursos</span><span class="x mute">2021 — 23'</span></div>
+  <div class="alist rv" id="awl"></div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="cols lab">
+    <div><b>N</b><span>Javier Amigo<br data-x>Valencia, España</span></div>
+    <div><b>T</b><a id="ftel" href="tel:+34625551279">+34 625 55 12 79</a><b>E</b><a href="mailto:javieramigo.design@gmail.com" id="fmail">javieramigo.design@gmail.com</a></div>
+    <div><b>S</b><span><a id="lig" href="https://www.instagram.com/javier.amigo">Instagram</a> <a id="lbe" href="https://www.behance.net/jacdesing">Behance</a> <a id="lli" href="https://www.linkedin.com/in/javieramigo">LinkedIn</a></span></div>
+    <div><b>↑</b><a href="#top" data-es="Volver arriba" data-en="Back to top">Volver arriba</a></div>
+  </div>
+  <div class="big"><svg class="logo" viewBox="0 0 2199 1595" role="img" aria-label="Javier Amigo"><use href="#lg"/></svg></div>
+  <div class="bt lab"><span>© 2026 Javier Amigo</span><span data-es="Diseño de producto · Dirección de arte" data-en="Product design · Art direction">Diseño de producto · Dirección de arte</span></div>
+</footer>
+
+<div class="pjtop lab" id="pjtop"><a href="#top" class="home" aria-label="Javier Amigo · inicio"><svg class="logo" viewBox="0 0 2199 1595"><use href="#lg"/></svg></a><div style="display:flex;gap:22px;align-items:center"><span class="lang"><button type="button" data-l="es" aria-label="Español">ES</button><i>/</i><button type="button" data-l="en" aria-label="English">EN</button></span><button type="button" id="pjx" data-es="Cerrar ✕" data-en="Close ✕">Cerrar ✕</button></div></div>
+<article id="pj" tabindex="-1" role="dialog" aria-modal="true" aria-label="Proyecto"></article>
+
+<script type="application/json" id="seed">{"ajustes":{"email":"javieramigo.design@gmail.com","telefono":"+34 625 55 12 79","ciudad":"Valencia, ES","instagram":"https://www.instagram.com/javier.amigo","behance":"https://www.behance.net/jacdesing","linkedin":"https://www.linkedin.com/in/javieramigo"},"portada":{"titulo_es":"Objetos útiles,\nhechos con oficio.","titulo_en":"Useful objects,\nmade with craft.","subtitulo_es":"Diseño de producto\nDirección de arte","subtitulo_en":"Product design\nArt direction","diapositivas":[{"proyecto":"duplo","fondo_claro":false,"sello":"","imagenes":[{"imagen":"img/duplo/01.jpg","encuadre":"centro"}]},{"proyecto":"cirio","fondo_claro":false,"sello":"","imagenes":[{"imagen":"img/cirio/01.jpg","encuadre":"arriba"},{"imagen":"img/cirio/02.jpg","encuadre":"medio-arriba"}]},{"proyecto":"supply","fondo_claro":false,"sello":"","imagenes":[{"imagen":"img/supply/01.jpg","encuadre":"centro"}]},{"proyecto":"ancho","fondo_claro":true,"sello":"Pentawards · Bronze 2021","imagenes":[{"imagen":"img/ancho/01.jpg","encuadre":"medio-arriba"}]},{"proyecto":"potro","fondo_claro":false,"sello":"","imagenes":[{"imagen":"img/potro/01.jpg","encuadre":"centro"},{"imagen":"img/potro/02.jpg","encuadre":"centro"}]}]},"estudio":{"frase_es":"Javier Amigo es un estudio de diseño de producto y dirección de arte en Valencia. Diseño en la línea de lo que Naoto Fukasawa llamó super normal: objetos que no necesitan explicarse y que se entienden con la mano antes que con la vista.","frase_en":"Javier Amigo is a product design and art direction studio in Valencia. I work in the spirit of what Naoto Fukasawa called super normal: objects that need no explanation and are understood by the hand before the eye.","que_hago_es":"Cuatro años en la oficina técnica de una firma de mobiliario premium: pedidos especiales, planos de fabricación y programación CNC. Esa experiencia de taller es la base de mi método: diseñar pensando ya en cómo se fabrica, se monta y se fotografía. Hoy desarrollo producto propio y colaboro con marcas y estudios.","que_hago_en":"Four years in the technical office of a premium furniture company: special orders, manufacturing drawings and CNC programming. That workshop experience is the basis of my method: designing with manufacturing, assembly and photography already in mind. Today I develop my own products and work with brands and studios.","disciplinas":[{"es":"Diseño de producto","en":"Product design"},{"es":"Mobiliario","en":"Furniture"},{"es":"Dirección de arte","en":"Art direction"},{"es":"Render y visualización","en":"Render & visualisation"},{"es":"Packaging","en":"Packaging"}],"herramientas":[{"es":"Rhino","en":"Rhino"},{"es":"SolidWorks","en":"SolidWorks"},{"es":"Inventor","en":"Inventor"},{"es":"Programación CNC","en":"CNC programming"},{"es":"Render 3D","en":"3D rendering"}]},"cita":{"texto_es":"«Los detalles no son los detalles. Hacen el diseño.»","texto_en":"“The details are not the details. They make the design.”","autor":"Charles Eames"},"proyectos":[{"id":"cirio","archivo":false,"nombre_es":"Cirio","nombre_en":"Cirio","categoria_es":"Producto propio","categoria_en":"Own product","ano":"2026","estado_es":"En lanzamiento","estado_en":"Launching","papel_es":"Concepto, desarrollo, fabricación y dirección de arte","papel_en":"Concept, development, manufacturing and art direction","material_es":"Acero inoxidable","material_en":"Stainless steel","texto_es":"Tanizaki escribió en El elogio de la sombra que la belleza vive en la penumbra. Cirio parte de esa idea: un portavelas de acero inoxidable que guarda sus propias cerillas en el interior. Un tubo estándar, dos piezas y nada que sobre. Diseño, desarrollo y dirección de arte propios, del objeto a la campaña.","texto_en":"In In Praise of Shadows, Tanizaki wrote that beauty lives in half-light. Cirio starts from that idea: a stainless steel candle holder that keeps its own matches inside. A standard tube, two parts and nothing extra. Design, development and art direction of my own, from the object to the campaign.","miniatura":"img/cirio/t/01.jpg","cabecera":[{"imagen":"img/cirio/01.jpg","encuadre":"arriba"},{"imagen":"img/cirio/02.jpg","encuadre":"medio-arriba"}],"galeria":[{"imagen":"img/cirio/01.jpg"},{"imagen":"img/cirio/02.jpg"},{"imagen":"img/cirio/03.jpg"},{"imagen":"img/cirio/04.jpg"},{"imagen":"img/cirio/05.jpg"},{"imagen":"img/cirio/06.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"duplo","archivo":false,"nombre_es":"Duplo","nombre_en":"Duplo","categoria_es":"Mobiliario · Proyecto de máster","categoria_en":"Furniture · Master’s project","ano":"Máster","estado_es":"","estado_en":"","papel_es":"Investigación, diseño, desarrollo técnico y render","papel_en":"Research, design, technical development and render","material_es":"Tablero de madera y perfil de color","material_en":"Wood board and coloured profile","texto_es":"Un sistema de salón modular que esconde lo que no debe verse: un canal integrado recoge los cables y deja el mueble limpio. Piezas sencillas y repetibles, una familia de colores y una lógica de sistema, cercana a la de Dieter Rams para Vitsœ: una base que se amplía y se adapta en lugar de sustituirse.","texto_en":"A modular living-room system that hides what should not be seen: an integrated channel gathers the cables and keeps the piece clean. Simple, repeatable parts, a family of colours and a system logic close to Dieter Rams’ work for Vitsœ: a base that grows and adapts instead of being replaced.","miniatura":"img/duplo/t/01.jpg","cabecera":[{"imagen":"img/duplo/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/duplo/01.jpg"},{"imagen":"img/duplo/02.jpg"},{"imagen":"img/duplo/03.jpg"},{"imagen":"img/duplo/04.jpg"},{"imagen":"img/duplo/05.jpg"},{"imagen":"img/duplo/06.jpg"},{"imagen":"img/duplo/07.jpg"},{"imagen":"img/duplo/08.jpg"},{"imagen":"img/duplo/09.jpg"},{"imagen":"img/duplo/10.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"supply","archivo":false,"nombre_es":"Supply","nombre_en":"Supply","categoria_es":"Producto","categoria_en":"Product","ano":"","estado_es":"","estado_en":"","papel_es":"Investigación, bocetos, diseño y render","papel_en":"Research, sketches, design and render","material_es":"Terracota y madera","material_en":"Terracotta and wood","texto_es":"Autorriego pasivo: la porosidad de la terracota cede el agua a la planta a medida que la necesita, sin electricidad ni sensores. Diseño honesto en el sentido de Rams: aquí la tecnología es el propio material. Macetas, bandeja y piezas que se combinan a tu manera.","texto_en":"Passive self-watering: the porosity of terracotta releases water to the plant as it needs it, with no electricity or sensors. Honest design in Rams’ sense: here the technology is the material itself. Pots, tray and parts you can combine your own way.","miniatura":"img/supply/t/01.jpg","cabecera":[{"imagen":"img/supply/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/supply/01.jpg"},{"imagen":"img/supply/02.jpg"},{"imagen":"img/supply/03.jpg"},{"imagen":"img/supply/04.jpg"},{"imagen":"img/supply/05.jpg"},{"imagen":"img/supply/06.jpg"},{"imagen":"img/supply/07.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"mult","archivo":false,"nombre_es":"Mult","nombre_en":"Mult","categoria_es":"Mobiliario","categoria_en":"Furniture","ano":"2021","estado_es":"","estado_en":"","papel_es":"Investigación, bocetos, diseño y render","papel_en":"Research, sketches, design and render","material_es":"Madera de roble","material_en":"Oak","texto_es":"Un taburete con almacenaje que viaja plano y se monta en casa. Debe mucho a la Autoprogettazione de Enzo Mari: entender un objeto montándolo con tus propias manos.","texto_en":"A stool with storage that ships flat and is assembled at home. It owes much to Enzo Mari’s Autoprogettazione: understanding an object by putting it together with your own hands.","miniatura":"img/mult/t/01.jpg","cabecera":[{"imagen":"img/mult/02.jpg","encuadre":"medio-abajo"},{"imagen":"img/mult/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/mult/01.jpg"},{"imagen":"img/mult/02.jpg"},{"imagen":"img/mult/03.jpg"},{"imagen":"img/mult/04.jpg"},{"imagen":"img/mult/05.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"potro","archivo":false,"nombre_es":"Potro","nombre_en":"Potro","categoria_es":"Mobiliario","categoria_en":"Furniture","ano":"","estado_es":"","estado_en":"","papel_es":"Diseño y render","papel_en":"Design and render","material_es":"Madera y tapizado","material_en":"Wood and upholstery","texto_es":"Madera y un asiento tapizado: un taburete de formas elementales, cercano a lo que Naoto Fukasawa llama super normal, un objeto que no necesita explicarse. Pensado para vivir dentro y fuera de casa.","texto_en":"Wood and an upholstered seat: a stool of elementary forms, close to what Naoto Fukasawa calls super normal, an object that needs no explanation. Designed to live indoors and out.","miniatura":"img/potro/t/01.jpg","cabecera":[{"imagen":"img/potro/01.jpg","encuadre":"centro"},{"imagen":"img/potro/02.jpg","encuadre":"medio-abajo"}],"galeria":[{"imagen":"img/potro/01.jpg"},{"imagen":"img/potro/02.jpg"},{"imagen":"img/potro/03.jpg"},{"imagen":"img/potro/04.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"bloque","archivo":false,"nombre_es":"Bloque","nombre_en":"Bloque","categoria_es":"Mobiliario","categoria_en":"Furniture","ano":"","estado_es":"","estado_en":"","papel_es":"Diseño y render","papel_en":"Design and render","material_es":"Madera maciza","material_en":"Solid wood","texto_es":"Banco y mesa en una sola pieza de madera maciza. Uniones a la vista y proporciones largas y tranquilas: la carpintería tradicional como lenguaje formal, el oficio que Richard Sennett reivindica en El artesano.","texto_en":"Bench and table in a single piece of solid wood. Visible joints and long, calm proportions: traditional joinery as a formal language, the craft Richard Sennett defends in The Craftsman.","miniatura":"img/bloque/t/01.jpg","cabecera":[{"imagen":"img/bloque/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/bloque/01.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"ancho","archivo":false,"nombre_es":"Ancho","nombre_en":"Ancho","categoria_es":"Packaging","categoria_en":"Packaging","ano":"2021","estado_es":"","estado_en":"","papel_es":"Concepto, diseño y visualización","papel_en":"Concept, design and visualisation","material_es":"","material_en":"","texto_es":"Una lata de anchoas que abandona el lineal del supermercado y se presenta como objeto de deseo. Packaging premium para un producto de tradición conservera, reconocido con un Bronze en los Pentawards 2021.","texto_en":"An anchovy tin that leaves the supermarket shelf and presents itself as an object of desire. Premium packaging for a traditional canned product, awarded Bronze at the 2021 Pentawards.","miniatura":"img/ancho/t/01.jpg","cabecera":[{"imagen":"img/ancho/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/ancho/01.jpg"},{"imagen":"img/ancho/02.jpg"},{"imagen":"img/ancho/03.jpg"},{"imagen":"img/ancho/04.jpg"},{"imagen":"img/ancho/05.jpg"}],"video":"","premio":{"nombre":"Pentawards","ano":"2021","nivel":"Bronze","categoria_es":"Packaging · Proyecto Ancho","categoria_en":"Packaging · Ancho project","texto_es":"Los Pentawards son la competición internacional de referencia dedicada en exclusiva al diseño de packaging.","texto_en":"The Pentawards are the leading international competition devoted exclusively to packaging design.","insignia":"img/premios/pentawards-2021-bronze.png"}},{"id":"silla","archivo":true,"nombre_es":"Silla roja","nombre_en":"Red chair","categoria_es":"Color Weekly","categoria_en":"Color Weekly","ano":"","estado_es":"","estado_en":"","papel_es":"","papel_en":"","material_es":"","material_en":"","texto_es":"Reto de color: una silla de tubo y chapa en un único tono. Un ejercicio sobre cómo el color, aplicado a todo el objeto, se convierte en forma.","texto_en":"Colour challenge: a tube-and-sheet chair in a single tone. An exercise in how colour, applied to the whole object, becomes form.","miniatura":"img/silla/t/01.jpg","cabecera":[{"imagen":"img/silla/01.jpg","encuadre":"medio-abajo"}],"galeria":[{"imagen":"img/silla/01.jpg"},{"imagen":"img/silla/02.jpg"},{"imagen":"img/silla/03.jpg"},{"imagen":"img/silla/04.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"salero","archivo":true,"nombre_es":"Salero y pimentero","nombre_en":"Salt & pepper","categoria_es":"Render Weekly","categoria_en":"Render Weekly","ano":"","estado_es":"","estado_en":"","papel_es":"","papel_en":"","material_es":"","material_en":"","texto_es":"Dos piezas torneadas en madera clara y oscura. Un estudio de materiales, luz y puesta en escena.","texto_en":"Two turned pieces in light and dark wood. A study of materials, light and staging.","miniatura":"img/salero/t/01.jpg","cabecera":[{"imagen":"img/salero/01.jpg","encuadre":"centro"},{"imagen":"img/salero/02.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/salero/01.jpg"},{"imagen":"img/salero/02.jpg"},{"imagen":"img/salero/03.jpg"},{"imagen":"img/salero/04.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"brasero","archivo":true,"nombre_es":"Brasero","nombre_en":"Brazier","categoria_es":"Render Weekly","categoria_en":"Render Weekly","ano":"","estado_es":"","estado_en":"","papel_es":"","papel_en":"","material_es":"","material_en":"","texto_es":"Chapa plegada y perforada con asas de madera: el lenguaje industrial suavizado por un material cálido.","texto_en":"Folded, perforated sheet steel with wooden handles: industrial language softened by a warm material.","miniatura":"img/brasero/t/01.jpg","cabecera":[{"imagen":"img/brasero/01.jpg","encuadre":"centro"},{"imagen":"img/brasero/02.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/brasero/01.jpg"},{"imagen":"img/brasero/02.jpg"},{"imagen":"img/brasero/03.jpg"},{"imagen":"img/brasero/04.jpg"},{"imagen":"img/brasero/05.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"comedero","archivo":true,"nombre_es":"Comedero de pájaros","nombre_en":"Bird feeder","categoria_es":"Render Weekly","categoria_en":"Render Weekly","ano":"","estado_es":"","estado_en":"","papel_es":"","papel_en":"","material_es":"","material_en":"","texto_es":"Un comedero de madera que se integra en el paisaje en lugar de imponerse a él.","texto_en":"A wooden feeder that blends into the landscape instead of imposing on it.","miniatura":"img/comedero/t/01.jpg","cabecera":[{"imagen":"img/comedero/01.jpg","encuadre":"medio-arriba"},{"imagen":"img/comedero/02.jpg","encuadre":"medio-arriba"}],"galeria":[{"imagen":"img/comedero/01.jpg"},{"imagen":"img/comedero/02.jpg"}],"video":"img/comedero/video.mp4","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}},{"id":"paseo","archivo":true,"nombre_es":"Paseo Marina","nombre_en":"Paseo Marina","categoria_es":"Mobiliario urbano · Valencia","categoria_en":"Urban furniture · Valencia","ano":"","estado_es":"","estado_en":"","papel_es":"","papel_en":"","material_es":"","material_en":"","texto_es":"Propuesta de banco urbano en lamas para el paseo marítimo de Valencia: una línea continua que ondula como la orilla.","texto_en":"A slatted urban bench proposal for the Valencia seafront: a continuous line that undulates like the shore.","miniatura":"img/paseo/t/01.jpg","cabecera":[{"imagen":"img/paseo/01.jpg","encuadre":"centro"}],"galeria":[{"imagen":"img/paseo/01.jpg"},{"imagen":"img/paseo/02.jpg"}],"video":"","premio":{"nombre":"","ano":"","nivel":"","categoria_es":"","categoria_en":"","texto_es":"","texto_en":"","insignia":""}}],"metodo":{"subtitulo":"Da cosa nasce cosa — Munari","pasos":[{"es":"Investigación","en":"Research"},{"es":"Concepto y bocetos","en":"Concept & sketches"},{"es":"Diseño 3D y planos técnicos","en":"3D design & technical drawings"},{"es":"Prototipo y fabricación","en":"Prototype & manufacturing"},{"es":"Render y fotografía","en":"Render & photography"},{"es":"Packaging y lanzamiento","en":"Packaging & launch"}],"llamada_es":"Bruno Munari lo resumió en un título: de una cosa nace otra. Si tienes un producto, una colección o una marca que necesita forma e imagen, empecemos por la primera.","llamada_en":"Bruno Munari summed it up in a title: from one thing comes another. If you have a product, a collection or a brand that needs form and image, let’s start with the first one.","boton_es":"Hablemos de tu proyecto","boton_en":"Let’s talk about your project"},"premios":[{"ano":"2021","nombre":"Pentawards","resultado_es":"Bronze","resultado_en":"Bronze","detalle_es":"Ancho · Packaging","detalle_en":"Ancho · Packaging","proyecto":"ancho"},{"ano":"2022","nombre":"IKEA Concept","resultado_es":"Concurso de diseño","resultado_en":"Design competition","detalle_es":"Puerto de Valencia","detalle_en":"Port of Valencia","proyecto":""},{"ano":"2023","nombre":"MODE · ADCV","resultado_es":"Jóvenes Diseñadores","resultado_en":"Young Designers","detalle_es":"Concurso de diseño","detalle_en":"Design competition","proyecto":""}]}</script>
+<script>
+(async()=>{
+let L='es';try{const s=localStorage.getItem('ja_lang');if(s==='en'||s==='es')L=s}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=o=>o==null?'':(typeof o==='string'||typeof o==='number')?String(o):(o[L]??o.es);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadData(){try{const r=await fetch('content/web.json?v='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}try{return JSON.parse(document.getElementById('seed').textContent)}catch(e){return {}}}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const pj=$('#pj');
+const D=await loadData();
+const fix=u=>String(u||'').replace(/^\/+/,'');
+const ENC={'arriba':'50% 15%','medio-arriba':'50% 32%','centro':'50% 50%','medio-abajo':'50% 66%','abajo':'50% 84%'};
+const pos=e=>ENC[e]||'50% 50%';
+const two=(o,k)=>({es:o[k+'_es']||'',en:o[k+'_en']||o[k+'_es']||''});
+const toP=q=>{const pr=q.premio||{};const has=!!(pr.nombre);return {id:q.id,arc:q.archivo?1:0,n:two(q,'nombre'),ct:two(q,'categoria'),y:q.ano||'',st:two(q,'estado'),role:two(q,'papel'),mat:two(q,'material'),tx:two(q,'texto'),video:fix(q.video),
+  thumb:fix(q.miniatura||(q.galeria&&q.galeria[0]&&q.galeria[0].imagen)||(q.cabecera&&q.cabecera[0]&&q.cabecera[0].imagen)),
+  head:(q.cabecera||[]).filter(c=>c.imagen).map(c=>[fix(c.imagen),pos(c.encuadre)]),gal:(q.galeria||[]).filter(g=>g.imagen).map(g=>fix(g.imagen)),
+  aw:has?`${pr.nombre} · ${pr.nivel||''} ${pr.ano||''}`.trim():'',award:has?{badge:fix(pr.insignia),org:pr.nombre,yr:pr.ano||'',lvl:pr.nivel||'',cat:two(pr,'categoria'),tx:two(pr,'texto')}:null}};
+const PR=(D.proyectos||[]).filter(q=>q.id).map(toP);
+const P=PR.filter(p=>!p.arc),A=PR.filter(p=>p.arc);
+const ALL=[...P,...A];
+const IDXL=ALL;
+const byId=id=>ALL.find(x=>x.id===id);
+const src=(id,i,th)=>{const p=byId(id);if(!p)return'';if(th)return p.thumb;return p.gal[i]||p.thumb};
+const HERO=((D.portada&&D.portada.diapositivas)||[]).filter(h=>byId(h.proyecto)&&h.imagenes&&h.imagenes.length).map(h=>({id:h.proyecto,light:!!h.fondo_claro,aw:h.sello||'',im:h.imagenes.filter(m=>m.imagen).map(m=>[fix(m.imagen),pos(m.encuadre)])}));
+const E=D.estudio||{};
+const STATE=two(E,'frase');
+const DISC=(E.disciplinas||[]).map(x=>({es:x.es,en:x.en||x.es}));
+const TOOLS=(E.herramientas||[]).map(x=>({es:x.es,en:x.en||x.es}));
+const AW=(D.premios||[]).map(a=>({y:a.ano,t:a.nombre,r:two(a,'resultado'),p:two(a,'detalle'),id:a.proyecto&&byId(a.proyecto)?a.proyecto:''}));
+const M=D.metodo||{};
+const STEPS=(M.pasos||[]).map(x=>({es:x.es,en:x.en||x.es}));
+const S=D.ajustes||{};
+/* textos fijos editables */
+const setT=(sel,es,en)=>{const n=$(sel);if(n){n.dataset.es=es;n.dataset.en=en||es}};
+const nl=s=>esc(s||'').replace(/\n/g,'<br>');
+{const po=D.portada||{};const te=(po.titulo_es||'').split('\n'),tn=(po.titulo_en||po.titulo_es||'').split('\n');
+ $('.hero h1').innerHTML=`<span class="ln"><span data-es="${esc(te[0]||'')}" data-en="${esc(tn[0]||'')}"></span></span><span class="ln"><span data-es="${esc(te[1]||'')}" data-en="${esc(tn[1]||'')}"></span></span>`;
+ setT('#hsub',nl(po.subtitulo_es),nl(po.subtitulo_en));
+ setT('#qhago',esc(E.que_hago_es||''),esc(E.que_hago_en||''));
+ const C=D.cita||{};setT('#cita',esc(C.texto_es||''),esc(C.texto_en||''));$('#citaA').textContent=C.autor||'';
+ setT('#msub',esc(M.subtitulo||''),esc(M.subtitulo||''));setT('#mtxt',esc(M.llamada_es||''),esc(M.llamada_en||''));setT('#mbtn',esc(M.boton_es||''),esc(M.boton_en||''));
+ const mail=S.email||'';$$('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+mail+(a.href.includes('?')?'?'+a.href.split('?')[1]:'')});$('#fmail').textContent=mail;
+ const tel=S.telefono||'';$('#ftel').textContent=tel;$('#ftel').href='tel:'+tel.replace(/\s/g,'');
+ [['#lig',S.instagram],['#lbe',S.behance],['#lli',S.linkedin]].forEach(([q,u])=>{const a=$(q);if(u)a.href=u;else a.remove()});
+ $$('.cityT').forEach(n=>n.textContent=S.ciudad||'');
+}
+
+/* ---------- PORTADA ---------- */
+$('#slides').innerHTML=HERO.map((h,i)=>`<div class="sl${i?'':' on'}">${h.im.map(m=>`<figure><img src="${m[0]}" alt="" style="object-position:${m[1]}" ${i?'':'fetchpriority="high"'}></figure>`).join('')}</div>`).join('');
+let hi=0,ht=null;
+function heroUI(){const h=HERO[hi],p=ALL.find(x=>x.id===h.id);document.body.classList.toggle('hl',!!h.light);const aw=$('#haw');aw.textContent=h.aw||'';aw.classList.toggle('on',!!h.aw);$('#curN').textContent=t(p.n);$('#curI').textContent=`0${hi+1} / 0${HERO.length}`;const b=$('#barI');b.classList.remove('go');void b.offsetWidth;if(!reduce)b.classList.add('go')}
+function heroGo(n){const s=$$('.hero .sl');s[hi].classList.remove('on');hi=(n+HERO.length)%HERO.length;s[hi].classList.add('on');heroUI();clearTimeout(ht);if(!reduce)ht=setTimeout(()=>heroGo(hi+1),5500)}
+$('#cur').addEventListener('click',()=>openP(HERO[hi].id));
+
+/* ---------- ESTUDIO ---------- */
+function renderStatic(){
+  $('#state').innerHTML=t(STATE).split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+  $('#disc').innerHTML=DISC.map((d,i)=>`<li><span>${esc(t(d))}</span><span class="mute">0${i+1}</span></li>`).join('');
+  $('#tools').innerHTML=TOOLS.map(a=>`<li><span>${esc(t(a))}</span></li>`).join('');
+  $('#awl').innerHTML=AW.map(a=>`<${a.id?'button type="button" data-id="'+a.id+'"':'div'} class="arow"><span class="y lab">${a.y}</span><span class="t">${esc(a.t)}${a.id?'<i class="medal" aria-hidden="true"></i>':''}</span><span class="rr lab">${esc(t(a.r))}</span><span class="pp lab mute">${esc(t(a.p))}</span></${a.id?'button':'div'}>`).join('');
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<span>${esc(t(s))}<sup>(0${i+1})</sup></span>`).join(' / ');
+  $('#plist').innerHTML=IDXL.map((p,i)=>`<button class="prow${p.arc?' arc':''}${i===P.length?' sep':''}" type="button" data-id="${p.id}"><img class="th" src="${src(p.id,0,1)}" alt="" loading="lazy"><span class="nm"><span class="br l">[</span>${esc(t(p.n))}<span class="br rr">]</span>${p.award?'<i class="medal" title="'+esc(p.aw)+'"></i>':''}</span><span class="ct lab">${p.arc?(L==='es'?'Archivo · ':'Archive · '):''}${esc(t(p.ct))}</span><span class="yr lab">${esc(t(p.y)||t(p.st)||'')}</span></button>`).join('');
+  $('#arcN').textContent=A.length;$('#ptot').textContent=String(IDXL.length).padStart(2,'0');idxMeasure();
+  $('#strip').innerHTML=A.map(a=>`<button class="card" type="button" data-id="${a.id}"><div class="im">${a.video&&!reduce?`<video src="${a.video}" poster="${src(a.id,0,1)}" muted loop playsinline autoplay preload="none"></video>`:`<img src="${src(a.id,0,1)}" alt="${esc(t(a.n))}" loading="lazy">`}</div><div class="m lab"><span>${esc(t(a.n))}</span><span class="mute">${esc(t(a.ct))}</span></div></button>`).join('');
+  stateFill();
+}
+function stateFill(){const el=$('#state');if(!el)return;const r=el.getBoundingClientRect(),vh=innerHeight;let q=(vh*.85-r.top)/(r.height+vh*.25);q=reduce?1:Math.max(0,Math.min(1,q));const ws=el.querySelectorAll('.w'),n=Math.round(q*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
+addEventListener('scroll',stateFill,{passive:true});
+/* índice que se condensa */
+const IDX=fine&&!reduce&&matchMedia('(min-width:821px)').matches;
+function idxMeasure(){if(IDX)document.body.classList.add('idxon')}
+const hd=$('.hd');const hdTone=()=>hd.classList.toggle('dk',scrollY>innerHeight-70);addEventListener('scroll',hdTone,{passive:true});hdTone();
+pj.addEventListener('scroll',()=>$('#pjtop').classList.toggle('dk',pj.scrollTop>pj.querySelector('.ph').offsetHeight-70),{passive:true});
+
+/* ---------- IMAGEN QUE SIGUE AL CURSOR ---------- */
+const fl=$('#fl');fl.innerHTML=IDXL.map(p=>`<img src="${src(p.id,0,1)}" alt="" data-id="${p.id}">`).join('');
+let fx=-999,fy=-999,tx=-999,ty=-999,flOn=false,flX=0;
+$('#plist').addEventListener('pointerover',e=>{const b=e.target.closest('.prow');if(!b||!fine)return;const nm=b.querySelector('.nm');const rg=document.createRange();rg.selectNodeContents(nm);const rr=rg.getBoundingClientRect();const m=new DOMMatrix(getComputedStyle(nm).transform);flX=rr.left+rr.width/(m.a||1)+40;flOn=true;fl.style.opacity=1;[...fl.children].forEach(i=>i.classList.toggle('on',i.dataset.id===b.dataset.id))});
+$('#plist').addEventListener('pointerleave',()=>{flOn=false;fl.style.opacity=0;[...fl.children].forEach(i=>i.classList.remove('on'))});
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){if(flOn){fx+=(tx-fx)*.16;fy+=(ty-fy)*.16;fl.style.transform=`translate(${Math.min(Math.max(fx+60,flX),innerWidth-fl.offsetWidth-20)}px,${Math.max(20,Math.min(fy-fl.offsetHeight*.5,innerHeight-fl.offsetHeight-20))}px)`}else{fx=tx;fy=ty}requestAnimationFrame(loop)})();
+
+/* ---------- PÁGINA DE PROYECTO ---------- */
+let curP=null,lastY=0;
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gio.unobserve(e.target)}}),{root:pj,threshold:.18});
+function galObs(){pj.querySelectorAll('.gal figure').forEach(f=>gio.observe(f));par()}
+function par(){if(reduce||!curP)return;const vh=innerHeight;pj.querySelectorAll('.gal figure.in .fi').forEach(fi=>{const r=fi.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;fi.firstElementChild.style.setProperty('--py',(c*-28).toFixed(1)+'px')})}
+pj.addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});
+const DIM={};
+function dims(urls){return Promise.all(urls.map(u=>DIM[u]?Promise.resolve(DIM[u]):new Promise(res=>{const im=new Image();const done=(w,h)=>{DIM[u]=[u,w,h];res(DIM[u])};im.onload=()=>done(im.naturalWidth||1600,im.naturalHeight||1000);im.onerror=()=>done(1600,1000);im.src=u})))}
+function fig(f,cls,st){const [u,w,h]=f;return `<figure class="${cls||''}"${st?` style="${st}"`:''}><div class="fi"><img src="${u}" alt="" loading="lazy" width="${w}" height="${h}"></div></figure>`}
+function galleryHTML(L2,video){const out=[];let i=0;
+  if(video)out.push(`<figure class="n" style="width:44%"><div class="fi"><video src="${video}" muted loop playsinline autoplay></video></div></figure>`);
+  while(i<L2.length){const f=L2[i],land=f[1]/f[2]>1.15;
+    if(land){out.push(fig(f,out.length%2?'n':'w'));i++}
+    else{const nx=L2[i+1];if(nx&&nx[1]/nx[2]<=1.15){out.push(fig(f,'pa')+fig(nx,'pb'));i+=2}
+      else{out.push(fig(f,'n','width:62%'));i++}}}
+  return out.join('')}
+function renderP(){
+  const p=curP,list=p.arc?A:P,k=list.findIndex(x=>x.id===p.id),nx=list[(k+1)%list.length],pv=list[(k-1+list.length)%list.length];
+  const rows=[[{es:'Tipo',en:'Type'},p.ct],[{es:'Año',en:'Year'},p.y],[{es:'Estado',en:'Status'},p.st],[{es:'Mi papel',en:'My role'},p.role],[{es:'Material',en:'Material'},p.mat],[{es:'Premio',en:'Award'},p.aw]].filter(r=>t(r[1]));
+  const hd=p.head.length?p.head:[[src(p.id,0),'50% 50%']];
+  pj.innerHTML=`<header class="ph">${hd.map(m=>`<figure><img src="${m[0]}" alt="${esc(t(p.n))}" style="object-position:${m[1]}"></figure>`).join('')}<h2>${esc(t(p.n))}</h2><span class="c lab">${esc(t(p.ct))}</span></header>
+  <section class="info"><dl class="lab">${rows.map(r=>`<dt>${esc(t(r[0]))}</dt><dd>${esc(t(r[1]))}</dd>`).join('')}</dl>
+  <div class="desc"><p>${esc(t(p.tx))}</p><a class="pill" href="mailto:${S.email||''}?subject=${encodeURIComponent((L==='es'?'Proyecto · ':'Project · ')+t(p.n))}"><i></i><span>${L==='es'?'Hablemos de un proyecto así':'Let’s talk about a project like this'}</span></a></div></section>
+  ${p.award?`<section class="awb rv in"><div class="badge"><img src="${p.award.badge}" alt="${esc(p.award.org+' '+p.award.yr+' '+p.award.lvl)}" onerror="this.parentNode.classList.add('nob');this.remove()"><span class="seal lab"><i></i>${esc(p.award.org)}<br>${esc(p.award.lvl)} ${esc(p.award.yr)}</span></div><div class="awt"><span class="lab mute">${L==='es'?'Premio':'Award'}</span><p class="h">${esc(p.award.org)} ${esc(p.award.yr)} · ${esc(p.award.lvl)}</p><p class="lab">${esc(t(p.award.cat))}</p><p class="d">${esc(t(p.award.tx))}</p></div></section>`:''}
+  <section class="gal" id="galx"></section>
+  <nav class="pbar" aria-label="${L==='es'?'Proyectos':'Projects'}">
+    <div class="pnav"><a class="go" href="#${pv.id}"><span class="lab mute">← ${L==='es'?'Anterior':'Previous'}</span><span class="nm">${esc(t(pv.n))}</span></a><a class="go r" href="#${nx.id}"><span class="lab mute">${L==='es'?'Siguiente':'Next'} →</span><span class="nm">${esc(t(nx.n))}</span></a></div>
+    <div class="lab mute pbt"><span>${p.arc?(L==='es'?'Archivo · Retos de render':'Archive · Render challenges'):(L==='es'?'Proyectos seleccionados':'Selected work')}</span><span>${k+1} / ${list.length}</span></div>
+    <div class="ptrack">${list.map((q,j)=>`<a class="pt${q.id===p.id?' cur':''}" href="#${q.id}" ${q.id===p.id?'aria-current="page"':''}><span class="im"><img src="${src(q.id,0,1)}" alt="" loading="lazy"></span><span class="lab"><b>${String(j+1).padStart(2,'0')}</b> ${esc(t(q.n))}</span></a>`).join('')}</div>
+    <a class="lab swap" href="#${(p.arc?P:A)[0].id}">${p.arc?(L==='es'?'Ver proyectos seleccionados →':'See selected work →'):(L==='es'?'Ver archivo de render →':'See render archive →')}</a>
+  </nav>
+  <div style="height:var(--pad)"></div>`;
+  dims(p.gal).then(L2=>{if(curP!==p)return;const g=$('#galx');if(!g)return;g.innerHTML=galleryHTML(L2,p.video);galObs()});
+  const tr=pj.querySelector('.ptrack'),cu=tr&&tr.querySelector('.cur');if(cu)tr.scrollLeft=Math.max(0,cu.offsetLeft-tr.offsetLeft-(tr.clientWidth-cu.offsetWidth)/2);
+}
+function openP(id){const p=ALL.find(x=>x.id===id);if(!p)return;if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}show(p)}
+function show(p){if(!pj.classList.contains('open'))lastY=scrollY;curP=p;renderP();pj.scrollTop=0;pj.classList.add('open');$('#pjtop').classList.remove('dk');$('#pjtop').classList.add('on');document.body.classList.add('lock','pjo');pj.focus({preventScroll:true})}
+function closeP(push){if(!pj.classList.contains('open'))return;pj.classList.remove('open');$('#pjtop').classList.remove('on');document.body.classList.remove('lock','pjo');curP=null;if(push)history.pushState(null,'',location.pathname+location.search);}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('.prow');if(b)openP(b.dataset.id)});
+{const st=$('#strip'),bi=$('#sbarI');const upd=()=>{const max=st.scrollWidth-st.clientWidth;const w=st.clientWidth/st.scrollWidth*100;bi.style.width=w+'%';bi.style.left=(max>0?st.scrollLeft/max*(100-w):0)+'%'};st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);
+ let dx=null,sl=0,mv=false;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=st.scrollLeft;mv=false});
+ addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>5){mv=true;st.classList.add('drag')}if(mv)st.scrollLeft=sl-d});
+ addEventListener('pointerup',()=>{if(dx===null)return;dx=null;setTimeout(()=>st.classList.remove('drag'),0)});
+ st.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
+ const sw=$('#sbw');let off=null;
+ const setFrom=(x)=>{const r=sw.getBoundingClientRect(),bw=bi.getBoundingClientRect().width,max=st.scrollWidth-st.clientWidth;const f=Math.max(0,Math.min(1,(x-r.left-off)/(r.width-bw||1)));st.scrollLeft=f*max};
+ sw.addEventListener('pointerdown',e=>{const b=bi.getBoundingClientRect();off=(e.clientX>=b.left&&e.clientX<=b.right)?e.clientX-b.left:b.width/2;sw.classList.add('dragging');st.style.scrollSnapType='none';st.style.scrollBehavior='auto';sw.setPointerCapture(e.pointerId);setFrom(e.clientX);e.preventDefault()});
+ sw.addEventListener('pointermove',e=>{if(off!==null)setFrom(e.clientX)});
+ const end=()=>{if(off===null)return;off=null;sw.classList.remove('dragging');st.style.scrollSnapType=''};sw.addEventListener('pointerup',end);sw.addEventListener('pointercancel',end);
+ sw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){st.scrollBy({left:st.clientWidth*.5,behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){st.scrollBy({left:-st.clientWidth*.5,behavior:'smooth'});e.preventDefault()}});}
+$('#awl').addEventListener('click',e=>{const b=e.target.closest('button.arow');if(b)openP(b.dataset.id)});
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openP(b.dataset.id)});
+pj.addEventListener('click',e=>{const a=e.target.closest('.pbar a');if(a){e.preventDefault();openP(a.getAttribute('href').slice(1))}});
+$('#pjx').addEventListener('click',()=>closeP(true));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeP(true);menu(false)}});
+function route(){const id=location.hash.slice(1);const p=ALL.find(x=>x.id===id);if(p)show(p);else closeP(false)}
+addEventListener('popstate',route);
+/* enlaces internos de sección con desplazamiento suave */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#pj'))return;const h=a.getAttribute('href');if(h==='#'||h==='#top'){e.preventDefault();const was=pj.classList.contains('open');menu(false);closeP(true);scrollTo({top:0,behavior:(reduce||was)?'auto':'smooth'});if(a.classList.contains('home'))heroGo(0);return}
+  const el=document.getElementById(h.slice(1));if(el&&!ALL.find(x=>x.id===h.slice(1))){e.preventDefault();menu(false);closeP(true);el.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+
+/* ---------- MENÚ MÓVIL ---------- */
+function menu(o){$('#mnav').classList.toggle('open',o);$('#mnav').setAttribute('aria-hidden',!o)}
+$('.menuB').addEventListener('click',()=>menu(true));$('#mclose').addEventListener('click',()=>menu(false));
+
+/* ---------- IDIOMA ---------- */
+function setLang(){document.documentElement.lang=L;$$('[data-es]').forEach(n=>n.innerHTML=n.dataset[L]);$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));renderStatic();heroUI();if(curP)renderP();obs()}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(L===b.dataset.l)return;L=b.dataset.l;try{localStorage.setItem('ja_lang',L)}catch(e){}setLang()}));
+
+/* ---------- REVELADO ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+function obs(){$$('.rv:not(.in)').forEach(n=>io.observe(n))}
+
+/* ---------- PRECARGA ---------- */
+setLang();
+const first=[...$$('.hero .sl img')].slice(0,3);let done=0,shown=0;
+const pcn=$('#pcn');
+const tick=()=>{const target=Math.round(done/first.length*100);if(shown<target){shown+=Math.max(1,Math.round((target-shown)/6));if(shown>target)shown=target;pcn.textContent=shown}if(shown<100)requestAnimationFrame(tick);else finish()};
+first.forEach(im=>{if(im.complete)done++;else{im.addEventListener('load',()=>done++);im.addEventListener('error',()=>done++)}});
+let fin=false;function finish(){if(fin)return;fin=true;setTimeout(()=>{$('#pre').classList.add('out');document.body.classList.add('ready');if(!pj.classList.contains('open'))document.body.classList.remove('lock');heroGo(0);setTimeout(()=>$('#pre').style.display='none',1300)},reduce?0:350)}
+requestAnimationFrame(tick);setTimeout(()=>{done=first.length},4000);
+route();
+})();
+</script>
+</body>
+</html>
