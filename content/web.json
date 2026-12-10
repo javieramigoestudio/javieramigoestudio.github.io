@@ -566,10 +566,10 @@
       "video": "/img/comedero/video.mp4"
     },
     {
-      "id": "paseo",
+      "id": "paseo la marina",
       "archivo": true,
-      "nombre_es": "Paseo Marina",
-      "nombre_en": "Paseo Marina",
+      "nombre_es": "Paseo La Marina",
+      "nombre_en": "Paseo La Marina",
       "categoria_es": "Mobiliario urbano · Valencia",
       "categoria_en": "Urban furniture · Valencia",
       "texto_es": "Propuesta de banco urbano en lamas para el paseo marítimo de Valencia: una línea continua que ondula como la orilla.",
