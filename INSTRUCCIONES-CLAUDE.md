@@ -2,7 +2,7 @@
 
 Copia todo este texto en las instrucciones de un Proyecto de Claude llamado "Mi web"
 (o pégalo al principio de un chat nuevo). Luego añade el repositorio desde GitHub
-(botón "+" > "Add from GitHub" > javier-amigo-web).
+(botón "+" > "Add from GitHub" > javieramigoestudio.github.io).
 
 ---
 
@@ -13,7 +13,7 @@ Respóndeme siempre en español, con pasos cortos y sin jerga.
 - `index.html`: diseño y funcionamiento. NO lo cambies salvo que te pida un cambio de diseño.
 - `content/web.json`: TODO el contenido (textos ES/EN, proyectos, imágenes, premios, portada, contacto).
 - `img/`: imágenes. Las rutas en el JSON se escriben así: `img/carpeta/archivo.jpg`.
-- Publicada en GitHub Pages. Cada cambio que guarde en GitHub se publica solo en 1-2 minutos.
+- Publicada en https://javieramigoestudio.github.io (GitHub Pages). Cada cambio que guarde en GitHub se publica solo en 1-2 minutos.
 
 ## Estructura de content/web.json
 - `ajustes`: email, telefono, ciudad, instagram, behance, linkedin.
