@@ -2,7 +2,7 @@
   "ajustes": {
     "email": "javieramigo.design@gmail.com",
     "telefono": "+34 625 55 12 79",
-    "ciudad": "Valencia, ES",
+    "ciudad": "Valencia, España",
     "instagram": "https://www.instagram.com/javier.amigo",
     "behance": "https://www.behance.net/jacdesing",
     "linkedin": "https://www.linkedin.com/in/javieramigo"
@@ -16,10 +16,9 @@
       {
         "proyecto": "duplo",
         "fondo_claro": false,
-        "sello": "",
         "imagenes": [
           {
-            "imagen": "img/duplo/01.jpg",
+            "imagen": "/img/duplo/01.jpg",
             "encuadre": "centro"
           }
         ]
@@ -27,14 +26,13 @@
       {
         "proyecto": "cirio",
         "fondo_claro": false,
-        "sello": "",
         "imagenes": [
           {
-            "imagen": "img/cirio/01.jpg",
+            "imagen": "/img/cirio/01.jpg",
             "encuadre": "arriba"
           },
           {
-            "imagen": "img/cirio/02.jpg",
+            "imagen": "/img/cirio/02.jpg",
             "encuadre": "medio-arriba"
           }
         ]
@@ -42,10 +40,9 @@
       {
         "proyecto": "supply",
         "fondo_claro": false,
-        "sello": "",
         "imagenes": [
           {
-            "imagen": "img/supply/01.jpg",
+            "imagen": "/img/supply/01.jpg",
             "encuadre": "centro"
           }
         ]
@@ -56,7 +53,7 @@
         "sello": "Pentawards · Bronze 2021",
         "imagenes": [
           {
-            "imagen": "img/ancho/01.jpg",
+            "imagen": "/img/ancho/01.jpg",
             "encuadre": "medio-arriba"
           }
         ]
@@ -64,14 +61,13 @@
       {
         "proyecto": "potro",
         "fondo_claro": false,
-        "sello": "",
         "imagenes": [
           {
-            "imagen": "img/potro/01.jpg",
+            "imagen": "/img/potro/01.jpg",
             "encuadre": "centro"
           },
           {
-            "imagen": "img/potro/02.jpg",
+            "imagen": "/img/potro/02.jpg",
             "encuadre": "centro"
           }
         ]
@@ -150,48 +146,37 @@
       "material_en": "Stainless steel",
       "texto_es": "Tanizaki escribió en El elogio de la sombra que la belleza vive en la penumbra. Cirio parte de esa idea: un portavelas de acero inoxidable que guarda sus propias cerillas en el interior. Un tubo estándar, dos piezas y nada que sobre. Diseño, desarrollo y dirección de arte propios, del objeto a la campaña.",
       "texto_en": "In In Praise of Shadows, Tanizaki wrote that beauty lives in half-light. Cirio starts from that idea: a stainless steel candle holder that keeps its own matches inside. A standard tube, two parts and nothing extra. Design, development and art direction of my own, from the object to the campaign.",
-      "miniatura": "img/cirio/t/01.jpg",
+      "miniatura": "/img/cirio/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/cirio/01.jpg",
+          "imagen": "/img/cirio/01.jpg",
           "encuadre": "arriba"
         },
         {
-          "imagen": "img/cirio/02.jpg",
+          "imagen": "/img/cirio/02.jpg",
           "encuadre": "medio-arriba"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/cirio/01.jpg"
+          "imagen": "/img/cirio/01.jpg"
         },
         {
-          "imagen": "img/cirio/02.jpg"
+          "imagen": "/img/cirio/02.jpg"
         },
         {
-          "imagen": "img/cirio/03.jpg"
+          "imagen": "/img/cirio/03.jpg"
         },
         {
-          "imagen": "img/cirio/04.jpg"
+          "imagen": "/img/cirio/04.jpg"
         },
         {
-          "imagen": "img/cirio/05.jpg"
+          "imagen": "/img/cirio/05.jpg"
         },
         {
-          "imagen": "img/cirio/06.jpg"
+          "imagen": "/img/cirio/06.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "duplo",
@@ -201,64 +186,51 @@
       "categoria_es": "Mobiliario · Proyecto de máster",
       "categoria_en": "Furniture · Master’s project",
       "ano": "Máster",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Investigación, diseño, desarrollo técnico y render",
       "papel_en": "Research, design, technical development and render",
       "material_es": "Tablero de madera y perfil de color",
       "material_en": "Wood board and coloured profile",
       "texto_es": "Un sistema de salón modular que esconde lo que no debe verse: un canal integrado recoge los cables y deja el mueble limpio. Piezas sencillas y repetibles, una familia de colores y una lógica de sistema, cercana a la de Dieter Rams para Vitsœ: una base que se amplía y se adapta en lugar de sustituirse.",
       "texto_en": "A modular living-room system that hides what should not be seen: an integrated channel gathers the cables and keeps the piece clean. Simple, repeatable parts, a family of colours and a system logic close to Dieter Rams’ work for Vitsœ: a base that grows and adapts instead of being replaced.",
-      "miniatura": "img/duplo/t/01.jpg",
+      "miniatura": "/img/duplo/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/duplo/01.jpg",
+          "imagen": "/img/duplo/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/duplo/01.jpg"
+          "imagen": "/img/duplo/01.jpg"
         },
         {
-          "imagen": "img/duplo/02.jpg"
+          "imagen": "/img/duplo/02.jpg"
         },
         {
-          "imagen": "img/duplo/03.jpg"
+          "imagen": "/img/duplo/03.jpg"
         },
         {
-          "imagen": "img/duplo/04.jpg"
+          "imagen": "/img/duplo/04.jpg"
         },
         {
-          "imagen": "img/duplo/05.jpg"
+          "imagen": "/img/duplo/05.jpg"
         },
         {
-          "imagen": "img/duplo/06.jpg"
+          "imagen": "/img/duplo/06.jpg"
         },
         {
-          "imagen": "img/duplo/07.jpg"
+          "imagen": "/img/duplo/07.jpg"
         },
         {
-          "imagen": "img/duplo/08.jpg"
+          "imagen": "/img/duplo/08.jpg"
         },
         {
-          "imagen": "img/duplo/09.jpg"
+          "imagen": "/img/duplo/09.jpg"
         },
         {
-          "imagen": "img/duplo/10.jpg"
+          "imagen": "/img/duplo/10.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "supply",
@@ -267,56 +239,42 @@
       "nombre_en": "Supply",
       "categoria_es": "Producto",
       "categoria_en": "Product",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Investigación, bocetos, diseño y render",
       "papel_en": "Research, sketches, design and render",
       "material_es": "Terracota y madera",
       "material_en": "Terracotta and wood",
       "texto_es": "Autorriego pasivo: la porosidad de la terracota cede el agua a la planta a medida que la necesita, sin electricidad ni sensores. Diseño honesto en el sentido de Rams: aquí la tecnología es el propio material. Macetas, bandeja y piezas que se combinan a tu manera.",
       "texto_en": "Passive self-watering: the porosity of terracotta releases water to the plant as it needs it, with no electricity or sensors. Honest design in Rams’ sense: here the technology is the material itself. Pots, tray and parts you can combine your own way.",
-      "miniatura": "img/supply/t/01.jpg",
+      "miniatura": "/img/supply/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/supply/01.jpg",
+          "imagen": "/img/supply/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/supply/01.jpg"
+          "imagen": "/img/supply/01.jpg"
         },
         {
-          "imagen": "img/supply/02.jpg"
+          "imagen": "/img/supply/02.jpg"
         },
         {
-          "imagen": "img/supply/03.jpg"
+          "imagen": "/img/supply/03.jpg"
         },
         {
-          "imagen": "img/supply/04.jpg"
+          "imagen": "/img/supply/04.jpg"
         },
         {
-          "imagen": "img/supply/05.jpg"
+          "imagen": "/img/supply/05.jpg"
         },
         {
-          "imagen": "img/supply/06.jpg"
+          "imagen": "/img/supply/06.jpg"
         },
         {
-          "imagen": "img/supply/07.jpg"
+          "imagen": "/img/supply/07.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "mult",
@@ -326,53 +284,40 @@
       "categoria_es": "Mobiliario",
       "categoria_en": "Furniture",
       "ano": "2021",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Investigación, bocetos, diseño y render",
       "papel_en": "Research, sketches, design and render",
       "material_es": "Madera de roble",
       "material_en": "Oak",
       "texto_es": "Un taburete con almacenaje que viaja plano y se monta en casa. Debe mucho a la Autoprogettazione de Enzo Mari: entender un objeto montándolo con tus propias manos.",
       "texto_en": "A stool with storage that ships flat and is assembled at home. It owes much to Enzo Mari’s Autoprogettazione: understanding an object by putting it together with your own hands.",
-      "miniatura": "img/mult/t/01.jpg",
+      "miniatura": "/img/mult/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/mult/02.jpg",
+          "imagen": "/img/mult/02.jpg",
           "encuadre": "medio-abajo"
         },
         {
-          "imagen": "img/mult/01.jpg",
+          "imagen": "/img/mult/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/mult/01.jpg"
+          "imagen": "/img/mult/01.jpg"
         },
         {
-          "imagen": "img/mult/02.jpg"
+          "imagen": "/img/mult/02.jpg"
         },
         {
-          "imagen": "img/mult/03.jpg"
+          "imagen": "/img/mult/03.jpg"
         },
         {
-          "imagen": "img/mult/04.jpg"
+          "imagen": "/img/mult/04.jpg"
         },
         {
-          "imagen": "img/mult/05.jpg"
+          "imagen": "/img/mult/05.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "potro",
@@ -381,51 +326,37 @@
       "nombre_en": "Potro",
       "categoria_es": "Mobiliario",
       "categoria_en": "Furniture",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Diseño y render",
       "papel_en": "Design and render",
       "material_es": "Madera y tapizado",
       "material_en": "Wood and upholstery",
       "texto_es": "Madera y un asiento tapizado: un taburete de formas elementales, cercano a lo que Naoto Fukasawa llama super normal, un objeto que no necesita explicarse. Pensado para vivir dentro y fuera de casa.",
       "texto_en": "Wood and an upholstered seat: a stool of elementary forms, close to what Naoto Fukasawa calls super normal, an object that needs no explanation. Designed to live indoors and out.",
-      "miniatura": "img/potro/t/01.jpg",
+      "miniatura": "/img/potro/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/potro/01.jpg",
+          "imagen": "/img/potro/01.jpg",
           "encuadre": "centro"
         },
         {
-          "imagen": "img/potro/02.jpg",
+          "imagen": "/img/potro/02.jpg",
           "encuadre": "medio-abajo"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/potro/01.jpg"
+          "imagen": "/img/potro/01.jpg"
         },
         {
-          "imagen": "img/potro/02.jpg"
+          "imagen": "/img/potro/02.jpg"
         },
         {
-          "imagen": "img/potro/03.jpg"
+          "imagen": "/img/potro/03.jpg"
         },
         {
-          "imagen": "img/potro/04.jpg"
+          "imagen": "/img/potro/04.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "bloque",
@@ -434,38 +365,24 @@
       "nombre_en": "Bloque",
       "categoria_es": "Mobiliario",
       "categoria_en": "Furniture",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Diseño y render",
       "papel_en": "Design and render",
       "material_es": "Madera maciza",
       "material_en": "Solid wood",
       "texto_es": "Banco y mesa en una sola pieza de madera maciza. Uniones a la vista y proporciones largas y tranquilas: la carpintería tradicional como lenguaje formal, el oficio que Richard Sennett reivindica en El artesano.",
       "texto_en": "Bench and table in a single piece of solid wood. Visible joints and long, calm proportions: traditional joinery as a formal language, the craft Richard Sennett defends in The Craftsman.",
-      "miniatura": "img/bloque/t/01.jpg",
+      "miniatura": "/img/bloque/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/bloque/01.jpg",
+          "imagen": "/img/bloque/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/bloque/01.jpg"
+          "imagen": "/img/bloque/01.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "ancho",
@@ -475,39 +392,34 @@
       "categoria_es": "Packaging",
       "categoria_en": "Packaging",
       "ano": "2021",
-      "estado_es": "",
-      "estado_en": "",
       "papel_es": "Concepto, diseño y visualización",
       "papel_en": "Concept, design and visualisation",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Una lata de anchoas que abandona el lineal del supermercado y se presenta como objeto de deseo. Packaging premium para un producto de tradición conservera, reconocido con un Bronze en los Pentawards 2021.",
       "texto_en": "An anchovy tin that leaves the supermarket shelf and presents itself as an object of desire. Premium packaging for a traditional canned product, awarded Bronze at the 2021 Pentawards.",
-      "miniatura": "img/ancho/t/01.jpg",
+      "miniatura": "/img/ancho/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/ancho/01.jpg",
+          "imagen": "/img/ancho/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/ancho/01.jpg"
+          "imagen": "/img/ancho/01.jpg"
         },
         {
-          "imagen": "img/ancho/02.jpg"
+          "imagen": "/img/ancho/02.jpg"
         },
         {
-          "imagen": "img/ancho/03.jpg"
+          "imagen": "/img/ancho/03.jpg"
         },
         {
-          "imagen": "img/ancho/04.jpg"
+          "imagen": "/img/ancho/04.jpg"
         },
         {
-          "imagen": "img/ancho/05.jpg"
+          "imagen": "/img/ancho/05.jpg"
         }
       ],
-      "video": "",
       "premio": {
         "nombre": "Pentawards",
         "ano": "2021",
@@ -516,7 +428,7 @@
         "categoria_en": "Packaging · Ancho project",
         "texto_es": "Los Pentawards son la competición internacional de referencia dedicada en exclusiva al diseño de packaging.",
         "texto_en": "The Pentawards are the leading international competition devoted exclusively to packaging design.",
-        "insignia": "img/premios/pentawards-2021-bronze.png"
+        "insignia": "/img/premios/pentawards-2021-bronze.png"
       }
     },
     {
@@ -526,47 +438,29 @@
       "nombre_en": "Red chair",
       "categoria_es": "Color Weekly",
       "categoria_en": "Color Weekly",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
-      "papel_es": "",
-      "papel_en": "",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Reto de color: una silla de tubo y chapa en un único tono. Un ejercicio sobre cómo el color, aplicado a todo el objeto, se convierte en forma.",
       "texto_en": "Colour challenge: a tube-and-sheet chair in a single tone. An exercise in how colour, applied to the whole object, becomes form.",
-      "miniatura": "img/silla/t/01.jpg",
+      "miniatura": "/img/silla/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/silla/01.jpg",
+          "imagen": "/img/silla/01.jpg",
           "encuadre": "medio-abajo"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/silla/01.jpg"
+          "imagen": "/img/silla/01.jpg"
         },
         {
-          "imagen": "img/silla/02.jpg"
+          "imagen": "/img/silla/02.jpg"
         },
         {
-          "imagen": "img/silla/03.jpg"
+          "imagen": "/img/silla/03.jpg"
         },
         {
-          "imagen": "img/silla/04.jpg"
+          "imagen": "/img/silla/04.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "salero",
@@ -575,51 +469,33 @@
       "nombre_en": "Salt & pepper",
       "categoria_es": "Render Weekly",
       "categoria_en": "Render Weekly",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
-      "papel_es": "",
-      "papel_en": "",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Dos piezas torneadas en madera clara y oscura. Un estudio de materiales, luz y puesta en escena.",
       "texto_en": "Two turned pieces in light and dark wood. A study of materials, light and staging.",
-      "miniatura": "img/salero/t/01.jpg",
+      "miniatura": "/img/salero/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/salero/01.jpg",
+          "imagen": "/img/salero/01.jpg",
           "encuadre": "centro"
         },
         {
-          "imagen": "img/salero/02.jpg",
+          "imagen": "/img/salero/02.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/salero/01.jpg"
+          "imagen": "/img/salero/01.jpg"
         },
         {
-          "imagen": "img/salero/02.jpg"
+          "imagen": "/img/salero/02.jpg"
         },
         {
-          "imagen": "img/salero/03.jpg"
+          "imagen": "/img/salero/03.jpg"
         },
         {
-          "imagen": "img/salero/04.jpg"
+          "imagen": "/img/salero/04.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "brasero",
@@ -628,54 +504,36 @@
       "nombre_en": "Brazier",
       "categoria_es": "Render Weekly",
       "categoria_en": "Render Weekly",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
-      "papel_es": "",
-      "papel_en": "",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Chapa plegada y perforada con asas de madera: el lenguaje industrial suavizado por un material cálido.",
       "texto_en": "Folded, perforated sheet steel with wooden handles: industrial language softened by a warm material.",
-      "miniatura": "img/brasero/t/01.jpg",
+      "miniatura": "/img/brasero/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/brasero/01.jpg",
+          "imagen": "/img/brasero/01.jpg",
           "encuadre": "centro"
         },
         {
-          "imagen": "img/brasero/02.jpg",
+          "imagen": "/img/brasero/02.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/brasero/01.jpg"
+          "imagen": "/img/brasero/01.jpg"
         },
         {
-          "imagen": "img/brasero/02.jpg"
+          "imagen": "/img/brasero/02.jpg"
         },
         {
-          "imagen": "img/brasero/03.jpg"
+          "imagen": "/img/brasero/03.jpg"
         },
         {
-          "imagen": "img/brasero/04.jpg"
+          "imagen": "/img/brasero/04.jpg"
         },
         {
-          "imagen": "img/brasero/05.jpg"
+          "imagen": "/img/brasero/05.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     },
     {
       "id": "comedero",
@@ -684,45 +542,28 @@
       "nombre_en": "Bird feeder",
       "categoria_es": "Render Weekly",
       "categoria_en": "Render Weekly",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
-      "papel_es": "",
-      "papel_en": "",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Un comedero de madera que se integra en el paisaje en lugar de imponerse a él.",
       "texto_en": "A wooden feeder that blends into the landscape instead of imposing on it.",
-      "miniatura": "img/comedero/t/01.jpg",
+      "miniatura": "/img/comedero/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/comedero/01.jpg",
+          "imagen": "/img/comedero/01.jpg",
           "encuadre": "medio-arriba"
         },
         {
-          "imagen": "img/comedero/02.jpg",
+          "imagen": "/img/comedero/02.jpg",
           "encuadre": "medio-arriba"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/comedero/01.jpg"
+          "imagen": "/img/comedero/01.jpg"
         },
         {
-          "imagen": "img/comedero/02.jpg"
+          "imagen": "/img/comedero/02.jpg"
         }
       ],
-      "video": "img/comedero/video.mp4",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      "video": "/img/comedero/video.mp4"
     },
     {
       "id": "paseo",
@@ -731,41 +572,23 @@
       "nombre_en": "Paseo Marina",
       "categoria_es": "Mobiliario urbano · Valencia",
       "categoria_en": "Urban furniture · Valencia",
-      "ano": "",
-      "estado_es": "",
-      "estado_en": "",
-      "papel_es": "",
-      "papel_en": "",
-      "material_es": "",
-      "material_en": "",
       "texto_es": "Propuesta de banco urbano en lamas para el paseo marítimo de Valencia: una línea continua que ondula como la orilla.",
       "texto_en": "A slatted urban bench proposal for the Valencia seafront: a continuous line that undulates like the shore.",
-      "miniatura": "img/paseo/t/01.jpg",
+      "miniatura": "/img/paseo/t/01.jpg",
       "cabecera": [
         {
-          "imagen": "img/paseo/01.jpg",
+          "imagen": "/img/paseo/01.jpg",
           "encuadre": "centro"
         }
       ],
       "galeria": [
         {
-          "imagen": "img/paseo/01.jpg"
+          "imagen": "/img/paseo/01.jpg"
         },
         {
-          "imagen": "img/paseo/02.jpg"
+          "imagen": "/img/paseo/02.jpg"
         }
-      ],
-      "video": "",
-      "premio": {
-        "nombre": "",
-        "ano": "",
-        "nivel": "",
-        "categoria_es": "",
-        "categoria_en": "",
-        "texto_es": "",
-        "texto_en": "",
-        "insignia": ""
-      }
+      ]
     }
   ],
   "metodo": {
@@ -817,8 +640,7 @@
       "resultado_es": "Concurso de diseño",
       "resultado_en": "Design competition",
       "detalle_es": "Puerto de Valencia",
-      "detalle_en": "Port of Valencia",
-      "proyecto": ""
+      "detalle_en": "Port of Valencia"
     },
     {
       "ano": "2023",
@@ -826,8 +648,7 @@
       "resultado_es": "Jóvenes Diseñadores",
       "resultado_en": "Young Designers",
       "detalle_es": "Concurso de diseño",
-      "detalle_en": "Design competition",
-      "proyecto": ""
+      "detalle_en": "Design competition"
     }
   ]
 }
